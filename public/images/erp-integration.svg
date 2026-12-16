@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img">
+  <title>ERP integration diagram</title>
+  <desc>External systems connected through a C# and .NET integration tool to a3ERP, with SQL views below.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#171713"/><stop offset="1" stop-color="#0d0d0b"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#d4a047"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <g opacity="0.06" stroke="#d4a047"><path d="M0 90H800M0 180H800M0 270H800M0 360H800M160 0V450M320 0V450M480 0V450M640 0V450"/></g>
+  <text x="48" y="62" font-family="system-ui,sans-serif" font-size="15" letter-spacing="3" fill="#d4a047">INTEGRACIÓN ERP</text>
+  <text x="48" y="94" font-family="system-ui,sans-serif" font-size="30" font-weight="700" fill="#e8e4dc">Sistemas que se hablan</text>
+  <!-- external -->
+  <g font-family="system-ui,sans-serif">
+    <rect x="48" y="150" width="170" height="118" rx="10" fill="#1c1c1a" stroke="#3a3a36"/>
+    <rect x="72" y="176" width="122" height="10" rx="5" fill="#5a5854"/>
+    <rect x="72" y="198" width="92" height="10" rx="5" fill="#3a3a36"/>
+    <rect x="72" y="220" width="108" height="10" rx="5" fill="#3a3a36"/>
+    <text x="133" y="296" text-anchor="middle" font-size="16" font-weight="600" fill="#e8e4dc">Sistemas externos</text>
+    <!-- integration core -->
+    <rect x="300" y="132" width="200" height="154" rx="12" fill="#241d10" stroke="#d4a047" stroke-width="1.6"/>
+    <circle cx="400" cy="184" r="27" fill="none" stroke="#d4a047" stroke-width="2"/>
+    <path d="M386 184h28M400 170v28" stroke="#d4a047" stroke-width="2"/>
+    <text x="400" y="238" text-anchor="middle" font-size="19" font-weight="700" fill="#e8e4dc">C# · .NET</text>
+    <text x="400" y="262" text-anchor="middle" font-size="13" fill="#b8b2a6">DLL de integración</text>
+    <!-- a3erp -->
+    <rect x="582" y="150" width="170" height="118" rx="10" fill="#1c1c1a" stroke="#3a3a36"/>
+    <text x="667" y="202" text-anchor="middle" font-size="30" font-weight="800" fill="#d4a047">a3ERP</text>
+    <rect x="620" y="222" width="94" height="9" rx="4.5" fill="#3a3a36"/>
+    <text x="667" y="296" text-anchor="middle" font-size="16" font-weight="600" fill="#e8e4dc">Datos de negocio</text>
+    <!-- arrows -->
+    <path d="M226 196h62" stroke="#d4a047" stroke-width="2.4" marker-end="url(#arrow)"/>
+    <path d="M288 228h-62" stroke="#8a867e" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M508 196h62" stroke="#d4a047" stroke-width="2.4" marker-end="url(#arrow)"/>
+    <path d="M570 228h-62" stroke="#8a867e" stroke-width="2" marker-end="url(#arrow)"/>
+    <!-- sql -->
+    <path d="M400 292v34" stroke="#d4a047" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="292" y="332" width="216" height="52" rx="26" fill="#161614" stroke="#3a3a36"/>
+    <text x="400" y="364" text-anchor="middle" font-size="16" font-weight="600" fill="#e8e4dc">SQL Views · trazabilidad</text>
+  </g>
+</svg>

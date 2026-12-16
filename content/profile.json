@@ -1,19 +1,22 @@
 {
   "name": "César Alameda Barquillo",
   "location": "Madrid, Spain",
-  "languages": ["es", "en"],
+  "languages": [
+    "es",
+    "en"
+  ],
   "roles": [
-    "Backend Developer",
-    "Enterprise Software Developer",
-    "AI Integration Explorer"
+    "Backend .NET Developer",
+    "ERP Integrations · a3ERP",
+    "Applied AI for Business Processes"
   ],
   "research_interests": {
-    "es": "Investigando integraciones con Inteligencia Artificial, automatización de procesos empresariales y sistemas inteligentes.",
-    "en": "Researching AI integrations, business process automation, and intelligent systems."
+    "es": "IA aplicada y automatización de procesos empresariales, conectada con sistemas ERP y datos de negocio.",
+    "en": "Applied AI and business-process automation, connected to ERP systems and business data."
   },
   "summary": {
-    "es": "Desarrollador backend especializado en Java, Spring Boot y PostgreSQL con experiencia en soluciones empresariales, integraciones ERP y desarrollo de software a medida. Actualmente investigando integraciones con Inteligencia Artificial y automatización para aplicar en entornos empresariales, combinando mi experiencia en .NET y a3ERP.",
-    "en": "Backend developer specialized in Java, Spring Boot, and PostgreSQL with experience in enterprise solutions, ERP integrations, and custom software development. Currently exploring AI integrations and automation to apply in enterprise environments, combining my experience with .NET and a3ERP."
+    "es": "Desarrollador backend en Madrid especializado en C#, .NET e integraciones con a3ERP. Construyo soluciones empresariales y automatizaciones que conectan sistemas y datos de negocio, y aplico IA a procesos empresariales. Base adicional en Java, Spring Boot y PostgreSQL.",
+    "en": "Backend developer in Madrid specialising in C#, .NET and a3ERP integrations. I build enterprise solutions and automations that connect business systems and data, and apply AI to business processes. Additional background in Java, Spring Boot and PostgreSQL."
   },
   "avatar": "/portfoliocsaralameda/images/profile.svg",
   "social": {

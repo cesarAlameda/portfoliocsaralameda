@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img">
+  <title>DinoInvasion arcade scene</title>
+  <desc>Pixel-style dinosaur running past cacti under a score counter.</desc>
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#191410"/><stop offset="1" stop-color="#0d0d0b"/></linearGradient></defs>
+  <rect width="800" height="450" fill="url(#sky)"/>
+  <circle cx="724" cy="132" r="34" fill="#d4a047" opacity="0.9"/>
+  <g fill="#e8e4dc" opacity="0.55"><rect x="92" y="70" width="6" height="6"/><rect x="210" y="112" width="5" height="5"/><rect x="420" y="64" width="6" height="6"/><rect x="548" y="126" width="5" height="5"/></g>
+  <text x="48" y="62" font-family="ui-monospace,monospace" font-size="16" letter-spacing="3" fill="#d4a047">PROYECTO PERSONAL</text>
+  <text x="48" y="98" font-family="system-ui,sans-serif" font-size="32" font-weight="800" fill="#e8e4dc">DinoInvasion</text>
+  <text x="752" y="62" text-anchor="end" font-family="ui-monospace,monospace" font-size="18" fill="#e8e4dc">SCORE 01240</text>
+  <!-- pixel dino -->
+  <g fill="#7fb069">
+    <rect x="238" y="196" width="72" height="42"/>
+    <rect x="292" y="178" width="58" height="42"/>
+    <rect x="332" y="196" width="42" height="18"/>
+    <rect x="196" y="214" width="52" height="24"/>
+    <rect x="164" y="196" width="42" height="18"/>
+    <rect x="238" y="238" width="96" height="54"/>
+    <rect x="252" y="292" width="24" height="58"/>
+    <rect x="252" y="338" width="42" height="14"/>
+    <rect x="312" y="292" width="24" height="42"/>
+    <rect x="312" y="322" width="42" height="14"/>
+    <rect x="318" y="238" width="42" height="16"/>
+  </g>
+  <rect x="322" y="190" width="10" height="10" fill="#0d0d0b"/>
+  <g fill="#e8e4dc"><rect x="344" y="214" width="8" height="12"/><rect x="358" y="214" width="8" height="12"/></g>
+  <!-- cacti -->
+  <g fill="#4c7a45">
+    <rect x="540" y="262" width="24" height="92"/><rect x="516" y="286" width="18" height="42"/><rect x="516" y="286" width="42" height="16"/><rect x="570" y="276" width="18" height="50"/><rect x="546" y="310" width="42" height="16"/>
+    <rect x="676" y="292" width="18" height="62"/><rect x="654" y="312" width="14" height="30"/><rect x="654" y="312" width="34" height="12"/>
+  </g>
+  <rect x="0" y="354" width="800" height="5" fill="#d4a047"/>
+  <g fill="#5a5854"><rect x="70" y="378" width="54" height="6"/><rect x="210" y="396" width="76" height="6"/><rect x="430" y="380" width="62" height="6"/><rect x="620" y="400" width="88" height="6"/></g>
+  <text x="48" y="424" font-family="system-ui,sans-serif" font-size="15" fill="#8a867e">Java · Android · Canvas · controles táctiles</text>
+</svg>

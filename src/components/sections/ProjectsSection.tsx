@@ -195,7 +195,7 @@ export default function ProjectsSection({ projects }: Props) {
                          bg-surface/80 backdrop-blur-sm border border-border
                          text-accent hover:text-accent-hover hover:bg-surface
                          transition-all duration-200 rounded-sm cursor-pointer"
-              aria-label="Previous projects"
+              aria-label={t("previous")}
             >
               <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="15 18 9 12 15 6" />
@@ -212,7 +212,7 @@ export default function ProjectsSection({ projects }: Props) {
                          bg-surface/80 backdrop-blur-sm border border-border
                          text-accent hover:text-accent-hover hover:bg-surface
                          transition-all duration-200 rounded-sm cursor-pointer"
-              aria-label="Next projects"
+              aria-label={t("next")}
             >
               <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="9 18 15 12 9 6" />
@@ -231,7 +231,7 @@ export default function ProjectsSection({ projects }: Props) {
                     ? "bg-accent w-4"
                     : "bg-border hover:bg-text-tertiary"
                 }`}
-                aria-label={`Go to project group ${i + 1}`}
+                aria-label={`${t("go_to")} ${i + 1}`}
               />
             ))}
           </div>

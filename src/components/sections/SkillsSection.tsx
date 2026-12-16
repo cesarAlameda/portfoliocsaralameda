@@ -25,9 +25,10 @@ export default function SkillsSection({ skills }: Props) {
   }, {});
 
   const categoryOrder = [
+    "Enterprise Software",
     "Backend",
     "Databases",
-    "Enterprise Software",
+    "Emerging",
     "Frontend",
     "Dev Tools",
     "Game Development",
@@ -41,6 +42,8 @@ export default function SkillsSection({ skills }: Props) {
           subtitle={t("subtitle")}
           sectionNumber="04"
         />
+
+        <p className="font-mono text-xs text-text-tertiary mb-8">{t("legend")}</p>
 
         <div className="space-y-10">
           {categoryOrder.map((category, catIndex) => {

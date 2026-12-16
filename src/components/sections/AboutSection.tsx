@@ -10,19 +10,19 @@ export default function AboutSection() {
 
   const focusAreas = [
     {
-      title: "Backend",
+      title: t("focus_enterprise_title"),
+      description: t("focus_enterprise"),
+      tech: ["C#", ".NET", "a3ERP", "SQL"],
+    },
+    {
+      title: t("focus_ai_title"),
+      description: t("focus_ai"),
+      tech: ["AI Integrations", "Automation"],
+    },
+    {
+      title: t("focus_backend_title"),
       description: t("focus_backend"),
       tech: ["Java", "Spring Boot", "PostgreSQL"],
-    },
-    {
-      title: "Enterprise",
-      description: t("focus_enterprise"),
-      tech: ["a3ERP", ".NET", "C#"],
-    },
-    {
-      title: "AI & Automation",
-      description: t("focus_ai"),
-      tech: ["AI Integrations", "Automation", "Innovation"],
     },
   ];
 

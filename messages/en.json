@@ -10,18 +10,20 @@
   "hero": {
     "greeting": "Hi, I'm",
     "download_cv": "Download CV",
-    "contact_me": "Contact Me"
+    "contact_me": "Contact Me",
+    "view_projects": "View projects",
+    "linkedin": "LinkedIn"
   },
   "about": {
     "title": "About",
-    "subtitle": "I've been building backend software for a few years. I like understanding the business side and making things that actually work.",
+    "subtitle": "I'm a junior backend developer in Madrid. My current work is in C#, .NET and a3ERP integrations; I like understanding the business and building software that solves real problems.",
     "label": "Focus",
-    "focus_backend_title": "Backend",
-    "focus_backend": "Java, Spring Boot, PostgreSQL. I build APIs, connect services, and try to keep things maintainable, testable, and reasonably fast.",
-    "focus_enterprise_title": "Enterprise",
-    "focus_enterprise": "Worked with a3ERP integrations, .NET, and C#. That taught me that clean code is useless if it doesn't solve the user's problem.",
-    "focus_ai_title": "AI & Automation",
-    "focus_ai": "Exploring how to integrate AI into business workflows. Not for fancy demos, but to automate the tasks nobody wants to do manually."
+    "focus_backend_title": "Backend background",
+    "focus_backend": "Java, Spring Boot and PostgreSQL as an additional background for building maintainable APIs and services.",
+    "focus_enterprise_title": "Enterprise & integrations",
+    "focus_enterprise": "C#, .NET and a3ERP: connecting systems, synchronising data and adapting the ERP to how each company works.",
+    "focus_ai_title": "Applied AI",
+    "focus_ai": "I apply AI and automation to concrete business processes, not fancy demos: repetitive work that can be done better."
   },
   "experience": {
     "title": "Experience",
@@ -32,19 +34,23 @@
   },
   "projects": {
     "title": "Projects",
-    "subtitle": "Things I've built, for work or for fun.",
+    "subtitle": "Enterprise integrations, backend work and one personal project. In that order.",
     "label": "Work",
     "view_all": "View all projects",
     "view_project": "View project",
     "view_github": "View on GitHub",
     "view_demo": "View demo",
     "featured": "Featured",
-    "no_projects": "No projects available right now."
+    "no_projects": "No projects available right now.",
+    "previous": "Previous projects",
+    "next": "Next projects",
+    "go_to": "Go to project group"
   },
   "skills": {
     "title": "Skills",
-    "subtitle": "Technologies I've worked with, roughly ordered by comfort level.",
-    "label": "Stack"
+    "subtitle": "Ordered by relevance to my current work.",
+    "label": "Stack",
+    "legend": "▸ Advanced · ● Intermediate · ◇ Exploring"
   },
   "contact": {
     "title": "Contact",
@@ -66,10 +72,9 @@
     "go_home": "Go back home"
   },
   "metadata": {
-    "home_title": "César Alameda | Backend, Enterprise & AI",
-    "home_description": "Backend developer in Madrid. Java, Spring Boot, PostgreSQL, a3ERP, .NET, and exploring AI for business automation.",
+    "home_title": "César Alameda | .NET Backend, a3ERP & Applied AI",
+    "home_description": "Backend developer in Madrid specialising in C#, .NET and a3ERP integrations, with applied AI for business processes and a Java and Spring Boot background.",
     "projects_title": "Projects | César Alameda",
-    "projects_description": "Projects by César Alameda: backend development, ERP integrations, Android apps, AI automation."
+    "projects_description": "Projects by César Alameda: ERP integration with C# and .NET, a Spring Boot REST API, hotel reservations and a personal Android game."
   }
 }
-

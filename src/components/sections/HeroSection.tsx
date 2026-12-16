@@ -26,7 +26,7 @@ export default function HeroSection({ profile }: Props) {
               animate={{ opacity: 1 }}
           transition={{ duration: 0.4, delay: 0.1 }}
         >
-          {t("greeting")}
+          {t("greeting")} · {profile.location}
         </motion.p>
 
         <motion.h1
@@ -57,8 +57,11 @@ export default function HeroSection({ profile }: Props) {
           <CTAButton href={profile.cv[locale]} download variant="primary">
                 {t("download_cv")}
           </CTAButton>
+          <CTAButton href="#projects" variant="outline">
+            {t("view_projects")}
+          </CTAButton>
           <CTAButton href={profile.social.linkedin} variant="outline" target="_blank" rel="noopener noreferrer">
-            {t("contact_me")}
+            {t("linkedin")}
           </CTAButton>
       </div>
         </motion.div>
@@ -75,19 +78,13 @@ export default function HeroSection({ profile }: Props) {
               {profile.roles.map((role) => (
                 <span
                   key={role}
-                  className="font-mono text-sm text-text-secondary"
+                  className="font-mono text-xs sm:text-sm text-text-secondary border border-border bg-surface/60 px-3 py-2 rounded-sm"
                 >
                   {role}
                 </span>
               ))}
             </div>
 
-            {/* Secondary CTA */}
-            <div className="mt-6">
-              <CTAButton href="/#contact" variant="outline">
-                {t("contact_me")}
-              </CTAButton>
-            </div>
           </motion.div>
         </div>
       </div>

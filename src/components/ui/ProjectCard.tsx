@@ -22,7 +22,9 @@ export default function ProjectCard({ project, locale, featured }: ProjectCardPr
         <div className="relative aspect-video overflow-hidden">
           <img
             src={project.images[0]}
-            alt={title}
+            alt={project.imageAlt?.[locale] ?? title}
+            width={800}
+            height={450}
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             loading="lazy"
           />

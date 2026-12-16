@@ -42,6 +42,8 @@ export interface ProjectFrontmatter {
   description: { es: string; en: string };
   technologies: string[];
   images: string[];
+  imageAlt?: { es: string; en: string };
+  order?: number;
   links: {
     github?: string;
     demo?: string;
@@ -86,8 +88,8 @@ export const SKILL_CATEGORY_LABELS: Record<
     en: "Game Development",
   },
   Emerging: {
-    es: "Emergente",
-    en: "Emerging",
+    es: "IA y automatización",
+    en: "AI & Automation",
   },
 } as const;
 
