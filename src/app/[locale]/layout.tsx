@@ -14,14 +14,14 @@ const messagesMap = {
 const metadataTitles: Record<string, { title: string; description: string }> =
   {
     es: {
-      title: "César Alameda | Backend, Empresa e IA",
+      title: "César Alameda | Backend .NET, a3ERP e IA aplicada",
       description:
-        "Backend developer en Madrid. Java, Spring Boot, PostgreSQL, a3ERP, .NET y explorando IA para automatización empresarial.",
+        "Desarrollador backend en Madrid especializado en C#, .NET e integraciones con a3ERP, con IA aplicada a procesos empresariales y base en Java y Spring Boot.",
     },
     en: {
-      title: "César Alameda | Backend, Enterprise & AI",
+      title: "César Alameda | .NET Backend, a3ERP & Applied AI",
       description:
-        "Backend developer in Madrid. Java, Spring Boot, PostgreSQL, a3ERP, .NET, and exploring AI for business automation.",
+        "Backend developer in Madrid specialising in C#, .NET and a3ERP integrations, with applied AI for business processes and a Java and Spring Boot background.",
     },
   };
 

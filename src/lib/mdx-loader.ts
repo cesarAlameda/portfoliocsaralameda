@@ -60,8 +60,12 @@ export function loadAllProjects(): Project[] {
     });
   }
 
-  // Sort by year descending, then by slug alphabetically
+  // Editorial order first (enterprise work before personal projects),
+  // then year descending and slug as a stable fallback.
   projects.sort((a, b) => {
+    const orderA = a.order ?? Number.MAX_SAFE_INTEGER;
+    const orderB = b.order ?? Number.MAX_SAFE_INTEGER;
+    if (orderA !== orderB) return orderA - orderB;
     if (a.year !== b.year) return b.year - a.year;
     return a.slug.localeCompare(b.slug);
   });

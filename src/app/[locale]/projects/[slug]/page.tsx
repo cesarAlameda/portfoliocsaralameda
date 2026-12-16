@@ -86,7 +86,9 @@ export default async function ProjectDetailPage({ params }: Props) {
               <div className="w-screen relative left-1/2 right-1/2 -mx-[50vw] mb-10">
                 <img
                   src={project.images[0]}
-                  alt={project.title[l]}
+                  alt={project.imageAlt?.[l] ?? project.title[l]}
+                  width={800}
+                  height={450}
                   className="w-full h-64 md:h-[28rem] object-cover"
                 />
               </div>

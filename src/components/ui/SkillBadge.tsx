@@ -28,8 +28,9 @@ export default function SkillLabel({ skill, locale }: SkillLabelProps) {
       className="font-mono text-sm text-text-primary"
       title={`${skill.name} — ${label}`}
     >
-      <span className={`${className} mr-1`}>{symbol}</span>
+      <span aria-hidden="true" className={`${className} mr-1`}>{symbol}</span>
       {skill.name}
+      <span className="sr-only"> ({label})</span>
     </span>
   );
 }
