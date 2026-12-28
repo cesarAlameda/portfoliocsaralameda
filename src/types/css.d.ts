@@ -1,4 +1,2 @@
-declare module "*.css" {
-  const content: Record<string, string>;
-  export default content;
-}
+// Módulo antiguo retirado en el rediseño.
+export {};
