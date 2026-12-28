@@ -1,38 +1,16 @@
-import HeroSection from "@/components/sections/HeroSection";
-import AboutSection from "@/components/sections/AboutSection";
-import ExperienceSection from "@/components/sections/ExperienceSection";
-import ProjectsSection from "@/components/sections/ProjectsSection";
-import SkillsSection from "@/components/sections/SkillsSection";
-import ContactSection from "@/components/sections/ContactSection";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
-import { loadProfile, loadExperience, loadSkills, loadSocial } from "@/lib/content-loader";
-import { loadAllProjects } from "@/lib/mdx-loader";
+import Portfolio from "@/components/Portfolio";
+import type { Metadata } from "next";
 
-type Props = {
-  params: Promise<{ locale: string }>;
-};
+export function generateStaticParams() { return [{ locale: "es" }, { locale: "en" }]; }
 
-export default async function HomePage({ params }: Props) {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const profile = loadProfile();
-  const experience = loadExperience();
-  const skills = loadSkills();
-  const social = loadSocial();
-  const projects = loadAllProjects();
+  return locale === "en"
+    ? { title: "César Alameda | .NET Backend, a3ERP & Applied AI", description: "Backend developer in Madrid specialising in C#, .NET and a3ERP integrations, with applied AI and a Java/Spring Boot background." }
+    : { title: "César Alameda | Backend .NET, a3ERP e IA aplicada", description: "Desarrollador backend en Madrid especializado en C#, .NET e integraciones con a3ERP, con IA aplicada y base en Java y Spring Boot." };
+}
 
-  return (
-    <>
-      <Navbar />
-      <main>
-        <HeroSection profile={profile} />
-        <AboutSection />
-        <ExperienceSection allExperience={experience} />
-        <ProjectsSection projects={projects} />
-        <SkillsSection skills={skills} />
-        <ContactSection profile={profile} />
-      </main>
-      <Footer social={social} locale={locale} />
-    </>
-  );
+export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return <Portfolio locale={locale === "en" ? "en" : "es"} />;
 }
