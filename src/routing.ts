@@ -1,7 +1,2 @@
-import { defineRouting } from "next-intl/routing";
-
-export const routing = defineRouting({
-  locales: ["es", "en"],
-  defaultLocale: "es",
-  localePrefix: "always",
-});
+// Módulo antiguo retirado en el rediseño.
+export {};

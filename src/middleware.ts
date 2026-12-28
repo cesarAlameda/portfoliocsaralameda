@@ -1,8 +1,3 @@
-import createMiddleware from "next-intl/middleware";
-import { routing } from "./routing";
-
-export default createMiddleware(routing);
-
-export const config = {
-  matcher: ["/((?!api|_next|_vercel|.*\\..*).*)"],
-};
+// Rediseño 2026: sin middleware (export estático).
+export function middleware() {}
+export const config = { matcher: [] };
