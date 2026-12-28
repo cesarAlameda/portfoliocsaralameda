@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 type Locale = "es" | "en";
 const t = {
@@ -11,9 +11,9 @@ const t = {
     count: "4 proyectos", countText: "entre integración ERP, APIs, reservas y un juego Android.",
     intro: "Me gusta que los sistemas se hablen sin fricción: datos que viajan, se registran y se pueden auditar cuando algo falla. Y aplicar IA donde ahorra trabajo repetitivo de verdad.",
     pillarsEyebrow: "De la necesidad al sistema", pillarsTitle: "Lo entiendo, lo conecto y lo dejo trazable",
-    pillarsText: "Cada integración pasa por las mismas tres manos. Pruébalas: no son ilustraciones.",
+    pillarsText: "Cada integración pasa por las mismas tres manos: entender el negocio, comprobar el código y auditar los datos.",
     pillars: [
-      ["Negocio que se entiende", "Arrastra los puntos: así se dibuja el flujo de datos antes de escribir una línea."],
+      ["Negocio que se entiende", "El flujo de datos se dibuja y se valida con el negocio antes de escribir una línea."],
       ["Código que se comprueba", "Si una sincronización no se puede verificar, no está terminada."],
       ["Datos que se auditan", "Cada dato que viaja deja rastro: qué, cuándo y si algo falló."],
     ],
@@ -24,22 +24,20 @@ const t = {
       { n: "03", kind: "Aplicación web · 2024", status: "Proyecto", title: "Sistema de Reservas de Hotel", desc: "Aplicación web para gestionar habitaciones, disponibilidad, reservas y clientes, con panel de administración.", chips: ["Habitaciones y disponibilidad", "Reservas por fechas", "Panel de administración", "PostgreSQL relacional"], hardTitle: "Disponibilidad coherente", hard: "Que dos reservas no pisen la misma habitación en las mismas fechas: el modelo de datos manda.", tech: ["Java", "Spring Boot", "PostgreSQL", "HTML", "CSS", "JavaScript"] },
       { n: "04", kind: "Juego Android · 2024", status: "Personal", title: "DinoInvasion", desc: "Proyecto personal: videojuego arcade para móvil con Canvas de Android y personajes dinosaurio, con controles táctiles.", chips: ["Android Canvas", "Mecánicas arcade", "Controles táctiles", "Pensado para móvil"], hardTitle: "Dibujar cada fotograma", hard: "Sin motor gráfico: el bucle de juego, el renderizado y las colisiones se programan a mano sobre Canvas.", tech: ["Java", "Android", "Canvas"] },
     ],
-    quote1: "“Automatizar lo repetitivo. Auditar lo importante.”",
-    labEyebrow: "Todo lo que he construido", labTitle: "Laboratorio de piezas vivas",
-    labText: "Experimentos interactivos adaptados a mi stack: ERP, APIs, SQL, datos y un dinosaurio. Todo funciona en tu navegador, sin cuentas ni rastreo.",
-    quote2: "“El movimiento acompaña, nunca distrae. Y se apaga si lo pides.”",
+    labEyebrow: "Mi stack en acción", labTitle: "Laboratorio",
+    labText: "Tres piezas de mi trabajo diario, funcionando en tu navegador: sincronización ERP, vistas SQL y una API REST.",
     trajEyebrow: "Trayectoria", trajTitle: "Mi recorrido, paso a paso",
     trajText: "Mueve el cabezal para recorrer la línea de tiempo.",
     aboutEyebrow: "Sobre mí", aboutTitle: "Hola, soy César",
     about: "Desarrollador backend junior en Madrid. Mi trabajo actual está en C#, .NET e integraciones con a3ERP en Pool Informático (Grupo iUNiS), y aplico IA y automatización a procesos empresariales concretos. Antes pasé por Informática MAIS, en Talavera de la Reina, trabajando con Java y tecnologías backend.",
     about2: "Me importa entender el negocio antes de programar: conectar sistemas, sincronizar datos y adaptar el ERP a cómo trabaja cada empresa.",
     base: "Base", baseVal: "Madrid, España", work: "Trabajo", workVal: "Pool Informático · Grupo iUNiS",
-    stats: [["4", "proyectos"], ["2", "idiomas (ES/EN)"], ["20", "tecnologías en mi stack"]],
+    stats: [["4", "proyectos"], ["20", "tecnologías en mi stack"]],
     contactEyebrow: "Contacto", contactTitle: "Háblame si quieres.",
     contactText: "Si tienes un proyecto, una idea o simplemente quieres hablar de tecnología, mándame un mensaje. Respondo más rápido por email que por LinkedIn.",
     email: "Enviar correo", footer: "Hecho con Next.js, TypeScript y Tailwind CSS. Sin templates.",
     nav: ["Proyectos", "Laboratorio", "Trayectoria", "Sobre mí", "Contacto"],
-    sync: "Sincronizar", syncDone: "Sincronización completa · 0 errores", run: "Ejecutar", jump: "Saltar", hash: "Calcular huella", speak: "Escuchar", shuffle: "Barajar",
+    sync: "Sincronizar", syncDone: "Sincronización completa · 0 errores", run: "Ejecutar", jump: "Saltar",
   },
   en: {
     latest: "Latest: a3ERP integrations with applied AI", see: "View",
@@ -49,9 +47,9 @@ const t = {
     count: "4 projects", countText: "across ERP integration, APIs, reservations and an Android game.",
     intro: "I like systems that talk without friction: data that travels, gets logged and can be audited when something fails. And AI applied where it truly saves repetitive work.",
     pillarsEyebrow: "From need to system", pillarsTitle: "I understand it, connect it and make it traceable",
-    pillarsText: "Every integration passes through the same three hands. Try them: they are not illustrations.",
+    pillarsText: "Every integration passes through the same three hands: understand the business, check the code and audit the data.",
     pillars: [
-      ["Business first", "Drag the points: this is how the data flow is drawn before writing a line."],
+      ["Business first", "The data flow is drawn and validated with the business before writing a line."],
       ["Code that gets checked", "If a synchronisation cannot be verified, it is not finished."],
       ["Data that can be audited", "Every record that travels leaves a trail: what, when, and whether it failed."],
     ],
@@ -62,43 +60,24 @@ const t = {
       { n: "03", kind: "Web application · 2024", status: "Project", title: "Hotel Reservation System", desc: "Web application to manage rooms, availability, reservations and clients, with an admin panel.", chips: ["Rooms & availability", "Date-based bookings", "Admin panel", "Relational PostgreSQL"], hardTitle: "Consistent availability", hard: "Two bookings must never claim the same room on the same dates: the data model rules.", tech: ["Java", "Spring Boot", "PostgreSQL", "HTML", "CSS", "JavaScript"] },
       { n: "04", kind: "Android game · 2024", status: "Personal", title: "DinoInvasion", desc: "Personal project: arcade mobile game built with Android Canvas and dinosaur characters, with touch controls.", chips: ["Android Canvas", "Arcade mechanics", "Touch controls", "Built for mobile"], hardTitle: "Drawing every frame", hard: "No game engine: the game loop, rendering and collisions are hand-written on Canvas.", tech: ["Java", "Android", "Canvas"] },
     ],
-    quote1: "“Automate the repetitive. Audit what matters.”",
-    labEyebrow: "Everything I have built", labTitle: "A lab of living pieces",
-    labText: "Interactive experiments adapted to my stack: ERP, APIs, SQL, data and one dinosaur. Everything runs in your browser, no accounts, no tracking.",
-    quote2: "“Motion should accompany, never distract. And it turns off if you ask.”",
+    labEyebrow: "My stack in action", labTitle: "Lab",
+    labText: "Three pieces of my day-to-day work, running in your browser: ERP synchronisation, SQL views and a REST API.",
     trajEyebrow: "Experience", trajTitle: "My path, step by step",
     trajText: "Move the playhead to travel the timeline.",
     aboutEyebrow: "About me", aboutTitle: "Hi, I'm César",
     about: "Junior backend developer in Madrid. My current work is C#, .NET and a3ERP integrations at Pool Informático (Grupo iUNiS), applying AI and automation to concrete business processes. Before that I was at Informática MAIS, in Talavera de la Reina, working with Java and backend technologies.",
     about2: "I care about understanding the business before coding: connecting systems, synchronising data and adapting the ERP to how each company works.",
     base: "Base", baseVal: "Madrid, Spain", work: "Work", workVal: "Pool Informático · Grupo iUNiS",
-    stats: [["4", "projects"], ["2", "languages (ES/EN)"], ["20", "technologies in my stack"]],
+    stats: [["4", "projects"], ["20", "technologies in my stack"]],
     contactEyebrow: "Contact", contactTitle: "Reach out if you want.",
     contactText: "If you have a project, an idea, or just want to talk tech, send me a message. I reply faster to email than LinkedIn.",
     email: "Send email", footer: "Built with Next.js, TypeScript and Tailwind CSS. No templates.",
     nav: ["Projects", "Lab", "Experience", "About", "Contact"],
-    sync: "Synchronise", syncDone: "Sync complete · 0 errors", run: "Run", jump: "Jump", hash: "Hash it", speak: "Listen", shuffle: "Shuffle",
+    sync: "Synchronise", syncDone: "Sync complete · 0 errors", run: "Run", jump: "Jump",
   },
 } as const;
 
 const skills = ["C#", ".NET", "a3ERP", "SQL", "Java", "Spring Boot", "PostgreSQL", "React", "TypeScript", "Tailwind CSS", "Git", "Docker", "Linux", "REST APIs", "Hibernate", "MySQL", "IA aplicada", "Automatización"];
-
-function Bezier() {
-  const [pts, setPts] = useState([[40, 150], [170, 30], [330, 190], [470, 70]]);
-  const drag = useRef<number | null>(null);
-  const ref = useRef<SVGSVGElement>(null);
-  const move = (e: React.PointerEvent) => {
-    if (drag.current === null || !ref.current) return;
-    const r = ref.current.getBoundingClientRect();
-    const x = Math.max(0, Math.min(520, (e.clientX - r.left) * 520 / r.width));
-    const y = Math.max(0, Math.min(220, (e.clientY - r.top) * 220 / r.height));
-    setPts(p => p.map((q, i) => i === drag.current ? [x, y] : q));
-  };
-  return <svg ref={ref} viewBox="0 0 520 220" className="w-full touch-none" onPointerMove={move} onPointerUp={() => drag.current = null}>
-    <path d={`M ${pts[0]} C ${pts[1]}, ${pts[2]}, ${pts[3]}`} fill="none" stroke="#7c4dff" strokeWidth="4" strokeLinecap="round" />
-    {pts.map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r="14" fill={i % 2 ? "#ff8a5c" : "#19171c"} className="cursor-grab" onPointerDown={() => drag.current = i} />)}
-  </svg>;
-}
 
 function SyncDemo({ locale }: { locale: Locale }) {
   const [log, setLog] = useState<string[]>([]);
@@ -157,43 +136,17 @@ const demos = [SyncDemo, ApiDemo, HotelDemo, DinoDemo];
 
 function Lab({ locale }: { locale: Locale }) {
   const [sql, setSql] = useState("clientes");
-  const [hashIn, setHashIn] = useState("César Alameda");
-  const [hash, setHash] = useState("");
-  const [width, setWidth] = useState(70);
-  const [chips, setChips] = useState(skills.slice(0, 8));
-  const [now, setNow] = useState("");
-  useEffect(() => { const f = () => setNow(new Intl.DateTimeFormat(locale === "es" ? "es-ES" : "en-GB", { timeZone: "Europe/Madrid", dateStyle: "full", timeStyle: "medium" }).format(new Date())); f(); const id = setInterval(f, 1000); return () => clearInterval(id); }, [locale]);
-  const doHash = async () => { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(hashIn)); setHash([...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("")); };
-  const speak = () => { const u = new SpeechSynthesisUtterance(locale === "es" ? "Hola, soy César Alameda, desarrollador backend en Madrid." : "Hi, I am César Alameda, backend developer in Madrid."); u.lang = locale === "es" ? "es-ES" : "en-GB"; speechSynthesis.speak(u); };
-  const tone = (f: number) => { const ctx = new AudioContext(); const o = ctx.createOscillator(); const g = ctx.createGain(); o.frequency.value = f; o.connect(g); g.connect(ctx.destination); g.gain.setValueAtTime(.15, ctx.currentTime); g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + .5); o.start(); o.stop(ctx.currentTime + .5); };
   const rows: Record<string, string[]> = { clientes: ["128 clientes activos", "Vista SQL: vw_clientes"], pedidos: ["Pedidos sincronizados con a3ERP", "Vista SQL: vw_pedidos"], stock: ["Stock por almacén", "Vista SQL: vw_stock"] };
   const card = "lab-ficha";
   const head = (tech: string, desc: string) => <div><code className="mono text-sm bg-[#19171c] text-[#c9f2d4] px-2 py-1 rounded-lg">{tech}</code><p className="mt-2 text-[#626268]">{desc}</p></div>;
   return <div className="lab-grid">
+    <div className={card}>{head("ERP · C#/.NET · a3ERP", locale === "es" ? "Sincronización con registro de cada movimiento." : "Synchronisation with every movement logged.")}<SyncDemo locale={locale} /></div>
     <div className={card}>{head("SQL Views · a3ERP", locale === "es" ? "Elige una vista y mira qué devuelve." : "Pick a view and see what it returns.")}
       <div className="flex gap-2 flex-wrap">{Object.keys(rows).map(k => <button key={k} onClick={() => setSql(k)} className={`chip mono ${sql === k ? "!bg-[#c9f2d4]" : ""}`}>vw_{k}</button>)}</div>
       <div className="mono text-sm bg-[#19171c] text-[#c9f2d4] rounded-xl p-3">{rows[sql].map(r => <div key={r}>› {r}</div>)}</div></div>
-    <div className={card}>{head("Web Crypto · SHA-256", locale === "es" ? "Cada letra cambia toda la huella." : "Every letter changes the whole fingerprint.")}
-      <input value={hashIn} onChange={e => setHashIn(e.target.value)} className="border border-[#e5e5ea] rounded-xl px-3 py-2 bg-white" />
-      <button onClick={doHash} className="btn btn-negro btn-s w-full">{t[locale].hash}</button>
-      <p className="mono text-xs break-all min-h-8">{hash}</p></div>
-    <div className={card}>{head("Web Speech API", locale === "es" ? "Escúchalo en español o inglés." : "Hear it in English or Spanish.")}
-      <button onClick={speak} className="btn btn-s w-full">🔊 {t[locale].speak}</button></div>
-    <div className={card}>{head("Web Audio API", locale === "es" ? "Toca los pads." : "Tap the pads.")}
-      <div className="grid grid-cols-4 gap-2">{[262, 330, 392, 523].map((f, i) => <button key={f} onClick={() => tone(f)} className="h-16 rounded-2xl text-white font-bold" style={{ background: ["#7c4dff", "#4a90e2", "#ff8a5c", "#a27bff"][i] }}>{["C", "E", "G", "C′"][i]}</button>)}</div></div>
-    <div className={card}>{head("Container Queries", locale === "es" ? "Arrastra el ancho y mira cómo se adapta la ficha." : "Drag the width and watch the card adapt.")}
-      <input type="range" min={35} max={100} value={width} onChange={e => setWidth(+e.target.value)} className="w-full" />
-      <div className="bg-[#f4f4f6] rounded-2xl p-4 transition-all" style={{ width: width + "%" }}><strong>C# / .NET</strong>{width > 60 && <p className="text-sm text-[#626268]">a3ERP · SQL · DLL</p>}</div></div>
-    <div className={card}>{head("Intl API", locale === "es" ? "La hora de Madrid, en vivo." : "Madrid time, live.")}
-      <p className="display text-2xl leading-snug">{now}</p></div>
-    <div className={card}>{head("View Transitions", locale === "es" ? "Baraja las fichas de mi stack." : "Shuffle my stack chips.")}
-      <div className="flex gap-2 flex-wrap">{chips.map(c => <span key={c} className="chip">{c}</span>)}</div>
-      <button onClick={() => setChips([...chips].sort(() => Math.random() - .5))} className="btn btn-s w-full">{t[locale].shuffle}</button></div>
-    <div className={card}>{head("Canvas 2D", locale === "es" ? "El dinosaurio, otra vez. Tócalo." : "The dinosaur, again. Tap it.")}<DinoDemo locale={locale} /></div>
     <div className={card}>{head("REST · Spring Boot", locale === "es" ? "Prueba los métodos de la API." : "Try the API methods.")}<ApiDemo locale={locale} /></div>
   </div>;
 }
-
 
 const mascots = {
   square: (size: number) => (
@@ -305,7 +258,11 @@ export default function Portfolio({ locale }: { locale: Locale }) {
           <p>{c.pillarsText}</p>
         </div>
         <div className="grid md:grid-cols-3 gap-4">
-          <div className="pilar"><div className="pilar-media"><Bezier /></div><h3>{c.pillars[0][0]}</h3><p>{c.pillars[0][1]}</p></div>
+          <div className="pilar"><div className="pilar-media"><div className="flex flex-col gap-2 w-full">
+            <span className="pill mono" style={{ fontSize: ".82rem" }}>{es ? "negocio" : "business"} → {es ? "flujo de datos" : "data flow"}</span>
+            <span className="pill mono" style={{ fontSize: ".82rem" }}>a3ERP ⇄ C#/.NET ⇄ SQL</span>
+            <span className="pill mono" style={{ fontSize: ".82rem", background: "var(--lilaSuave)" }}>{es ? "validado antes de programar" : "validated before coding"}</span>
+          </div></div><h3>{c.pillars[0][0]}</h3><p>{c.pillars[0][1]}</p></div>
           <div className="pilar"><div className="pilar-media"><pre className="term" style={{ width: "100%" }}>{`[Test]\nSync_NoDuplica()\n› ${es ? "Hola, mundo" : "Hello, world"}\n✓ 3/3 ${es ? "pruebas" : "tests"}`}</pre></div><h3>{c.pillars[1][0]}</h3><p>{c.pillars[1][1]}</p></div>
           <div className="pilar"><div className="pilar-media"><div className="flex flex-col gap-2 w-full">
             <span className="pill mono" style={{ fontSize: ".82rem" }}>12:04:31 · cliente 128 · OK</span>
@@ -323,7 +280,7 @@ export default function Portfolio({ locale }: { locale: Locale }) {
           <h2 className="h1">{es ? "No son capturas. Pruébalos aquí mismo" : "Not screenshots. Try them right here"}</h2>
           <p>{es ? "Cada demo corre en tu navegador con la misma idea del proyecto real." : "Each demo runs in your browser with the same idea as the real project."}</p>
         </div>
-        {c.projects.map((p, i) => { const Demo = demos[i]; return <article key={p.n} id={"p" + p.n} className="destacado">
+        {c.projects.map((p, i) => { const Demo = demos[i]; return <article key={p.n} id={"p" + p.n} className={i === 3 ? "destacado destacado-compacto" : "destacado"}>
           <div className="dest-cabeza">
             <div>
               <p className="eyebrow"><span className="num" style={{ background: numColors[i], color: "#19171c" }}>{p.n}</span>{p.kind}<span className="estado"><i />{p.status}</span></p>
@@ -351,8 +308,6 @@ export default function Portfolio({ locale }: { locale: Locale }) {
       </div>
     </section>
 
-    <section className="cita"><div className="wrap"><blockquote><p>{c.quote1}</p></blockquote></div></section>
-
     <section id="laboratorio" className="seccion">
       <div className="wrap">
         <div className="cabeza">
@@ -363,8 +318,6 @@ export default function Portfolio({ locale }: { locale: Locale }) {
         <Lab locale={locale} />
       </div>
     </section>
-
-    <section className="cita"><div className="wrap"><blockquote><p>{c.quote2}</p></blockquote></div></section>
 
     <section id="trayectoria" className="seccion">
       <div className="wrap">
