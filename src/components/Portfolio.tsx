@@ -35,7 +35,7 @@ const t = {
     contactEyebrow: "Contacto", contactTitle: "Háblame si quieres.",
     contactText: "Si tienes un proyecto, una idea o simplemente quieres hablar de tecnología, mándame un mensaje. Respondo más rápido por email que por LinkedIn.",
     email: "Enviar correo", footer: "Hecho con Next.js, TypeScript y Tailwind CSS. Sin templates.",
-    nav: ["Proyectos", "Laboratorio", "Trayectoria", "Sobre mí", "Contacto"],
+    nav: ["Sobre mí", "Proyectos", "Laboratorio", "Trayectoria", "Contacto"],
     sync: "Sincronizar", syncDone: "Sincronización completa · 0 errores", run: "Ejecutar", jump: "Saltar",
   },
   en: {
@@ -70,7 +70,7 @@ const t = {
     contactEyebrow: "Contact", contactTitle: "Reach out if you want.",
     contactText: "If you have a project, an idea, or just want to talk tech, send me a message. I reply faster to email than LinkedIn.",
     email: "Send email", footer: "Built with Next.js, TypeScript and Tailwind CSS. No templates.",
-    nav: ["Projects", "Lab", "Experience", "About", "Contact"],
+    nav: ["About", "Projects", "Lab", "Experience", "Contact"],
     sync: "Synchronise", syncDone: "Sync complete · 0 errors", run: "Run", jump: "Jump",
   },
 } as const;
@@ -330,6 +330,22 @@ export default function Portfolio({ locale }: { locale: Locale }) {
   const [step, setStep] = useState(2);
   const [dark, setDark] = useState(false);
   const [menu, setMenu] = useState(false);
+  const [active, setActive] = useState("");
+  const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
+  useEffect(() => {
+    const onScroll = () => {
+      const y = scrollY; setScrolled(y > 24);
+      const h = document.documentElement.scrollHeight - innerHeight;
+      setProgress(h > 0 ? Math.min(1, y / h) : 0);
+    };
+    onScroll(); addEventListener("scroll", onScroll, { passive: true });
+    const obs = new IntersectionObserver(es2 => {
+      es2.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    ["sobre-mi","proyectos","laboratorio","trayectoria","contacto"].forEach(id => { const el = document.getElementById(id); if (el) obs.observe(el); });
+    return () => { removeEventListener("scroll", onScroll); obs.disconnect(); };
+  }, []);
   useEffect(() => { document.documentElement.dataset.theme = dark ? "dark" : "light"; }, [dark]);
   useEffect(() => {
     const f = (e: KeyboardEvent) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); document.getElementById("proyectos")?.scrollIntoView({ behavior: "smooth" }); } };
@@ -344,21 +360,12 @@ export default function Portfolio({ locale }: { locale: Locale }) {
     ["2024", "Own projects", "Hotel reservation system and DinoInvasion for Android; AI as a hobby in personal projects.", ["Spring Boot", "PostgreSQL", "Android"]],
     ["Jun 2025 – Present", "Pool Informático · Grupo iUNiS", "Junior developer in Madrid: enterprise solutions and a3ERP integrations with C#, .NET and SQL.", ["C#", ".NET", "a3ERP", "SQL"]],
   ];
-  const ids = ["proyectos", "laboratorio", "trayectoria", "sobre-mi", "contacto"];
-  const metrics: [string, string][][] = es ? [
-    [["C#/.NET", "herramienta de sincronización"], ["DLL", "integración con a3ERP"], ["SQL", "vistas de datos"], ["Log", "cada movimiento registrado"]],
-    [["Habitaciones", "y disponibilidad"], ["Reservas", "por fechas"], ["Clientes", "gestión completa"], ["Admin", "panel de control"]],
-    [["Canvas", "dibujo a mano"], ["Android", "controles táctiles"], ["Arcade", "mecánicas clásicas"], ["Java", "sin motor gráfico"]],
-  ] : [
-    [["C#/.NET", "sync tool"], ["DLL", "a3ERP integration"], ["SQL", "data views"], ["Log", "every movement recorded"]],
-    [["Rooms", "and availability"], ["Bookings", "by date"], ["Clients", "full management"], ["Admin", "control panel"]],
-    [["Canvas", "hand-drawn"], ["Android", "touch controls"], ["Arcade", "classic mechanics"], ["Java", "no game engine"]],
-  ];
+  const ids = ["sobre-mi", "proyectos", "laboratorio", "trayectoria", "contacto"];
   return <main>
-    <header className="nav">
+    <header className={`nav ${scrolled ? "nav-mini" : ""}`}>
       <div className="wrap nav-fila">
         <a href="#inicio" className="marca"><span className="logo" aria-hidden><i /><i /><i /></span>cesaralameda</a>
-        <nav className="nav-links" aria-label="Principal">{c.nav.map((n, i) => <a key={n} href={"#" + ids[i]}>{n}</a>)}</nav>
+        <nav className="nav-links" aria-label="Principal">{c.nav.map((n, i) => <a key={n} href={"#" + ids[i]} className={active === ids[i] ? "nav-activo" : ""} aria-current={active === ids[i] ? "true" : undefined}>{n}</a>)}</nav>
         <div className="flex items-center gap-2">
           <button className="search-btn" onClick={() => document.getElementById("proyectos")?.scrollIntoView({ behavior: "smooth" })}>⌕ {es ? "Buscar" : "Search"} <kbd>Ctrl K</kbd></button>
           <a className="icon-btn" href={es ? "../en/" : "../es/"} aria-label={es ? "English" : "Español"}>{es ? "EN" : "ES"}</a>
@@ -367,7 +374,8 @@ export default function Portfolio({ locale }: { locale: Locale }) {
           <button className="icon-btn md:!hidden" onClick={() => setMenu(m => !m)} aria-label="Menú">☰</button>
         </div>
       </div>
-      {menu && <nav className="wrap pb-4 flex flex-col gap-1 md:hidden" style={{ background: "var(--vidrio)" }}>{c.nav.map((n, i) => <a key={n} href={"#" + ids[i]} onClick={() => setMenu(false)} className="py-2 font-semibold">{n}</a>)}</nav>}
+      {menu && <nav className="wrap pb-4 flex flex-col gap-1 md:hidden" style={{ background: "var(--vidrio)" }}>{c.nav.map((n, i) => <a key={n} href={"#" + ids[i]} onClick={() => setMenu(false)} className={`py-2 font-semibold ${active === ids[i] ? "nav-activo-movil" : ""}`}>{n}</a>)}</nav>}
+      <div className="nav-progreso" style={{ transform: `scaleX(${progress})` }} aria-hidden />
     </header>
 
     <section id="inicio" className="hero">
@@ -384,35 +392,38 @@ export default function Portfolio({ locale }: { locale: Locale }) {
           <button className="btn btn-xl" onClick={() => document.getElementById("laboratorio")?.scrollIntoView({ behavior: "smooth" })}>{es ? "Buscar" : "Search"} <kbd>Ctrl K</kbd></button>
         </div>
         <p style={{ marginTop: 44, color: "var(--tinta2)", fontSize: "1.05rem" }}><strong style={{ color: "var(--tinta)" }}>{c.count}</strong> {c.countText}</p>
-        <div className="marcas" style={{ marginTop: 20, width: "100%" }}>
-          {c.projects.map((p, i) => <a key={p.n} href={"#p" + p.n} className="marca-prod"><i style={{ background: demoBg[i] }} />{["Integración ERP","Reservas Hotel","DinoInvasion"][i]}</a>)}
-        </div>
-        <p style={{ marginTop: 40, maxWidth: "62ch", fontSize: "1.12rem", color: "var(--tinta2)", lineHeight: 1.55 }}>{c.intro}</p>
       </div>
     </section>
 
-    <section className="seccion">
-      <div className="wrap">
-        <div className="cabeza cabeza-centro">
-          <p className="eyebrow" style={{ justifyContent: "center" }}>{c.pillarsEyebrow}</p>
-          <h2 className="h1">{c.pillarsTitle}</h2>
-          <p>{c.pillarsText}</p>
+    <section id="sobre-mi" className="seccion">
+      <div className="wrap sobre">
+        <div className="sobre-esc">
+          <span className="pill mono sobre-flota" style={{ top: 22, left: 22, background: "var(--azul)", color: "#19171c" }}>C# · .NET</span>
+          <span className="pill mono sobre-flota" style={{ top: 22, right: 22, background: "var(--amarillo)", color: "#19171c", animationDelay: ".7s" }}>a3ERP ⇄ SQL</span>
+          <span className="pill mono sobre-flota" style={{ bottom: 74, right: 22, background: "var(--rosa)", color: "#19171c", animationDelay: "1.2s" }}>{es ? "IA · hobby" : "AI · hobby"}</span>
+          <div className="flex items-end gap-2" aria-hidden>{mascots.square(110)}{mascots.circle(130)}{mascots.triangle(110)}</div>
+          <span className="pill" style={{ position: "absolute", bottom: 22, left: "50%", transform: "translateX(-50%)", background: "var(--papel)", boxShadow: "0 8px 24px -10px rgb(20 16 30/.25)", whiteSpace: "nowrap" }}><strong>César Alameda</strong>&nbsp;· Madrid</span>
         </div>
-        <div className="grid md:grid-cols-3 gap-4">
-          <div className="pilar"><div className="pilar-media"><div className="flex flex-col gap-2 w-full">
-            <span className="pill mono" style={{ fontSize: ".82rem" }}>{es ? "negocio" : "business"} → {es ? "flujo de datos" : "data flow"}</span>
-            <span className="pill mono" style={{ fontSize: ".82rem" }}>a3ERP ⇄ C#/.NET ⇄ SQL</span>
-            <span className="pill mono" style={{ fontSize: ".82rem", background: "var(--lilaSuave)" }}>{es ? "validado antes de programar" : "validated before coding"}</span>
-          </div></div><h3>{c.pillars[0][0]}</h3><p>{c.pillars[0][1]}</p></div>
-          <div className="pilar"><div className="pilar-media"><pre className="term" style={{ width: "100%" }}>{`[Test]\nSync_NoDuplica()\n› ${es ? "Hola, mundo" : "Hello, world"}\n✓ 3/3 ${es ? "pruebas" : "tests"}`}</pre></div><h3>{c.pillars[1][0]}</h3><p>{c.pillars[1][1]}</p></div>
-          <div className="pilar"><div className="pilar-media"><div className="flex flex-col gap-2 w-full">
-            <span className="pill mono" style={{ fontSize: ".82rem" }}>12:04:31 · cliente 128 · OK</span>
-            <span className="pill mono" style={{ fontSize: ".82rem" }}>12:04:32 · pedido 991 · OK</span>
-            <span className="pill mono" style={{ fontSize: ".82rem", background: "var(--lilaSuave)" }}>12:04:33 · {es ? "sin errores" : "no errors"}</span>
-          </div></div><h3>{c.pillars[2][0]}</h3><p>{c.pillars[2][1]}</p></div>
+        <div>
+          <p className="eyebrow">{c.aboutEyebrow}</p>
+          <h2 className="h1">{c.aboutTitle}</h2>
+          <p className="par">{c.about}</p>
+          <p className="par">{c.about2}</p>
+          <div className="sobre-resumen">
+            <span><strong>{es ? "Trabajo" : "Job"}</strong>{es ? "Backend e integraciones a3ERP" : "Backend & a3ERP integrations"}</span>
+            <span><strong>Stack</strong>C# · .NET · SQL · Java</span>
+            <span><strong>Hobby</strong>{es ? "IA y automatización" : "AI & automation"}</span>
+          </div>
+          <dl className="sobre-datos">
+            <div><dt>{c.work}</dt><dd>{c.workVal}</dd></div>
+            <div><dt>{c.base}</dt><dd>{c.baseVal}</dd></div>
+          </dl>
+          <div className="sobre-numeros">{c.stats.map(([n, l]) => <div key={l} className="numero"><b>{n}</b><span>{l}</span></div>)}</div>
+          <div className="flex flex-wrap gap-2" style={{ marginTop: 26 }}>{skills.map(s => <span key={s} className="chip">{s}</span>)}</div>
         </div>
       </div>
     </section>
+
 
     <section id="proyectos" className="seccion">
       <div className="wrap">
@@ -441,7 +452,6 @@ export default function Portfolio({ locale }: { locale: Locale }) {
                 <Demo locale={locale} />
               </div>
             </div>
-            <div className="bento-num">{metrics[i].map(([n, l]) => <div key={n} className="numero"><b>{n}</b><span>{l}</span></div>)}</div>
             <div className="bento-dificil"><small>{c.hard}</small><h4>{p.hardTitle}</h4><p>{p.hard}</p></div>
             <div className="bento-stack"><span>{c.madeWith}</span><div className="flex flex-wrap gap-2">{p.tech.map(x => <span key={x} className="chip">{x}</span>)}</div></div>
           </div>
@@ -481,26 +491,6 @@ export default function Portfolio({ locale }: { locale: Locale }) {
       </div>
     </section>
 
-    <section id="sobre-mi" className="seccion">
-      <div className="wrap sobre">
-        <div className="sobre-esc">
-          <div className="flex items-end gap-2" aria-hidden>{mascots.square(110)}{mascots.circle(130)}{mascots.triangle(110)}</div>
-          <span className="pill" style={{ position: "absolute", bottom: 22, left: "50%", transform: "translateX(-50%)", background: "var(--papel)", boxShadow: "0 8px 24px -10px rgb(20 16 30/.25)", whiteSpace: "nowrap" }}><strong>César Alameda</strong>&nbsp;· Madrid</span>
-        </div>
-        <div>
-          <p className="eyebrow">{c.aboutEyebrow}</p>
-          <h2 className="h1">{c.aboutTitle}</h2>
-          <p className="par">{c.about}</p>
-          <p className="par">{c.about2}</p>
-          <dl className="sobre-datos">
-            <div><dt>{c.work}</dt><dd>{c.workVal}</dd></div>
-            <div><dt>{c.base}</dt><dd>{c.baseVal}</dd></div>
-          </dl>
-          <div className="sobre-numeros">{c.stats.map(([n, l]) => <div key={l} className="numero"><b>{n}</b><span>{l}</span></div>)}</div>
-          <div className="flex flex-wrap gap-2" style={{ marginTop: 26 }}>{skills.map(s => <span key={s} className="chip">{s}</span>)}</div>
-        </div>
-      </div>
-    </section>
 
     <section id="contacto" className="contacto">
       <div className="wrap">
@@ -522,8 +512,6 @@ export default function Portfolio({ locale }: { locale: Locale }) {
             <p className="pie-lema">{es ? "Backend que conecta sistemas." : "Backend that connects systems."}</p>
             <p className="mono" style={{ marginTop: 12, color: "var(--tinta2)", fontSize: ".9rem" }}>Madrid, España</p>
           </div>
-          <div><h2>{es ? "Secciones" : "Sections"}</h2><nav>{c.nav.map((n, i) => <a key={n} href={"#" + ids[i]}>{n}</a>)}</nav></div>
-          <div><h2>{es ? "Proyectos" : "Projects"}</h2><nav>{c.projects.map(p => <a key={p.n} href={"#p" + p.n}>{p.title}</a>)}</nav></div>
           <div><h2>{es ? "Contacto" : "Contact"}</h2><nav>
             <a href="mailto:cesaralamedabarquillo@gmail.com">Email</a>
             <a href="https://github.com/cesarAlameda" target="_blank" rel="noreferrer">GitHub</a>
