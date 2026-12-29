@@ -4,12 +4,12 @@ import { useEffect, useState } from "react";
 type Locale = "es" | "en";
 const t = {
   es: {
-    latest: "Lo último: integraciones a3ERP con IA aplicada", see: "Ver",
+    latest: "Lo último: integraciones a3ERP en Pool Informático", see: "Ver",
     heroTitleA: "Sistemas que", heroTitleB: "se conectan.",
     hero: "Soy César Alameda. Construyo backend e integraciones empresariales en Madrid: C#, .NET y a3ERP en el trabajo diario, con base en Java, Spring Boot y PostgreSQL.",
     viewProjects: "Ver proyectos", contact: "Contactar",
-    count: "4 proyectos", countText: "entre integración ERP, APIs, reservas y un juego Android.",
-    intro: "Me gusta que los sistemas se hablen sin fricción: datos que viajan, se registran y se pueden auditar cuando algo falla. Y aplicar IA donde ahorra trabajo repetitivo de verdad.",
+    count: "3 proyectos", countText: "entre integración ERP, reservas de hotel y un juego Android.",
+    intro: "Me gusta que los sistemas se hablen sin fricción: datos que viajan, se registran y se pueden auditar cuando algo falla. Fuera del trabajo, la IA es mi hobby: experimento con ella en proyectos personales.",
     pillarsEyebrow: "De la necesidad al sistema", pillarsTitle: "Lo entiendo, lo conecto y lo dejo trazable",
     pillarsText: "Cada integración pasa por las mismas tres manos: entender el negocio, comprobar el código y auditar los datos.",
     pillars: [
@@ -20,19 +20,18 @@ const t = {
     hard: "Lo difícil", madeWith: "Hecho con",
     projects: [
       { n: "01", kind: "Integración empresarial · 2024", status: "En empresa", title: "Herramienta de Integración ERP", desc: "a3ERP y los sistemas externos no se hablaban. Esta herramienta en C# y .NET sincroniza datos entre ellos mediante DLL y vistas SQL, con registro de cada movimiento.", chips: ["Sincronización bidireccional", "DLL personalizadas", "Vistas SQL", "Logging y monitoreo"], hardTitle: "Trazabilidad", hard: "Saber qué dato viajó, cuándo y si algo falló: la sincronización se diseña para poder auditarla, no solo para que funcione.", tech: ["C#", ".NET", "SQL", "a3ERP", "DLL"] },
-      { n: "02", kind: "Backend · 2024", status: "Proyecto", title: "API REST con Spring Boot", desc: "API REST con Spring Boot, JPA y PostgreSQL para operaciones CRUD de datos empresariales, documentada con Swagger/OpenAPI.", chips: ["CRUD empresarial", "JPA / Hibernate", "HikariCP", "Swagger / OpenAPI"], hardTitle: "Persistencia sin sorpresas", hard: "Pool de conexiones, autenticación y pruebas unitarias y de integración para que la API se comporte igual en cada entorno.", tech: ["Java", "Spring Boot", "PostgreSQL", "JPA", "Hibernate", "REST"] },
-      { n: "03", kind: "Aplicación web · 2024", status: "Proyecto", title: "Sistema de Reservas de Hotel", desc: "Aplicación web para gestionar habitaciones, disponibilidad, reservas y clientes, con panel de administración.", chips: ["Habitaciones y disponibilidad", "Reservas por fechas", "Panel de administración", "PostgreSQL relacional"], hardTitle: "Disponibilidad coherente", hard: "Que dos reservas no pisen la misma habitación en las mismas fechas: el modelo de datos manda.", tech: ["Java", "Spring Boot", "PostgreSQL", "HTML", "CSS", "JavaScript"] },
-      { n: "04", kind: "Juego Android · 2024", status: "Personal", title: "DinoInvasion", desc: "Proyecto personal: videojuego arcade para móvil con Canvas de Android y personajes dinosaurio, con controles táctiles.", chips: ["Android Canvas", "Mecánicas arcade", "Controles táctiles", "Pensado para móvil"], hardTitle: "Dibujar cada fotograma", hard: "Sin motor gráfico: el bucle de juego, el renderizado y las colisiones se programan a mano sobre Canvas.", tech: ["Java", "Android", "Canvas"] },
+      { n: "02", kind: "Backend · Aplicación web · 2024", status: "Proyecto", title: "Sistema de Reservas de Hotel", desc: "Aplicación web para gestionar habitaciones, disponibilidad, reservas y clientes, con panel de administración.", chips: ["Habitaciones y disponibilidad", "Reservas por fechas", "Panel de administración", "PostgreSQL relacional"], hardTitle: "Disponibilidad coherente", hard: "Que dos reservas no pisen la misma habitación en las mismas fechas: el modelo de datos manda.", tech: ["Java", "Spring Boot", "PostgreSQL", "HTML", "CSS", "JavaScript"] },
+      { n: "03", kind: "Juego Android · 2024", status: "Personal", title: "DinoInvasion", desc: "Proyecto personal: videojuego arcade para móvil con Canvas de Android y personajes dinosaurio, con controles táctiles.", chips: ["Android Canvas", "Mecánicas arcade", "Controles táctiles", "Pensado para móvil"], hardTitle: "Dibujar cada fotograma", hard: "Sin motor gráfico: el bucle de juego, el renderizado y las colisiones se programan a mano sobre Canvas.", tech: ["Java", "Android", "Canvas"] },
     ],
-    labEyebrow: "Mi stack en acción", labTitle: "Laboratorio",
-    labText: "Tres piezas de mi trabajo diario, funcionando en tu navegador: sincronización ERP, vistas SQL y una API REST.",
+    labEyebrow: "Para jugar un rato", labTitle: "Laboratorio",
+    labText: "Tres piezas interactivas de mi mundo: un correo que se convierte en pedido a3ERP, un conversor real de Excel y CSV, y automatizaciones que nacen de una frase. La IA aquí es hobby, no trabajo.",
     trajEyebrow: "Trayectoria", trajTitle: "Mi recorrido, paso a paso",
     trajText: "Mueve el cabezal para recorrer la línea de tiempo.",
     aboutEyebrow: "Sobre mí", aboutTitle: "Hola, soy César",
-    about: "Desarrollador backend junior en Madrid. Mi trabajo actual está en C#, .NET e integraciones con a3ERP en Pool Informático (Grupo iUNiS), y aplico IA y automatización a procesos empresariales concretos. Antes pasé por Informática MAIS, en Talavera de la Reina, trabajando con Java y tecnologías backend.",
+    about: "Desarrollador backend junior en Madrid. Mi trabajo actual está en C#, .NET, SQL e integraciones con a3ERP en Pool Informático (Grupo iUNiS). Antes pasé por Informática MAIS, en Talavera de la Reina, trabajando con Java y tecnologías backend. La IA no forma parte de mi trabajo: es mi hobby, y experimento con ella en proyectos personales como los del laboratorio.",
     about2: "Me importa entender el negocio antes de programar: conectar sistemas, sincronizar datos y adaptar el ERP a cómo trabaja cada empresa.",
     base: "Base", baseVal: "Madrid, España", work: "Trabajo", workVal: "Pool Informático · Grupo iUNiS",
-    stats: [["4", "proyectos"], ["20", "tecnologías en mi stack"]],
+    stats: [["3", "proyectos"], ["18", "tecnologías en mi stack"]],
     contactEyebrow: "Contacto", contactTitle: "Háblame si quieres.",
     contactText: "Si tienes un proyecto, una idea o simplemente quieres hablar de tecnología, mándame un mensaje. Respondo más rápido por email que por LinkedIn.",
     email: "Enviar correo", footer: "Hecho con Next.js, TypeScript y Tailwind CSS. Sin templates.",
@@ -40,12 +39,12 @@ const t = {
     sync: "Sincronizar", syncDone: "Sincronización completa · 0 errores", run: "Ejecutar", jump: "Saltar",
   },
   en: {
-    latest: "Latest: a3ERP integrations with applied AI", see: "View",
+    latest: "Latest: a3ERP integrations at Pool Informático", see: "View",
     heroTitleA: "Systems that", heroTitleB: "talk to each other.",
     hero: "I'm César Alameda. I build backend and enterprise integrations in Madrid: C#, .NET and a3ERP day to day, with a background in Java, Spring Boot and PostgreSQL.",
     viewProjects: "View projects", contact: "Contact me",
-    count: "4 projects", countText: "across ERP integration, APIs, reservations and an Android game.",
-    intro: "I like systems that talk without friction: data that travels, gets logged and can be audited when something fails. And AI applied where it truly saves repetitive work.",
+    count: "3 projects", countText: "across ERP integration, hotel reservations and an Android game.",
+    intro: "I like systems that talk without friction: data that travels, gets logged and can be audited when something fails. Outside work, AI is my hobby: I experiment with it in personal projects.",
     pillarsEyebrow: "From need to system", pillarsTitle: "I understand it, connect it and make it traceable",
     pillarsText: "Every integration passes through the same three hands: understand the business, check the code and audit the data.",
     pillars: [
@@ -56,19 +55,18 @@ const t = {
     hard: "The hard part", madeWith: "Built with",
     projects: [
       { n: "01", kind: "Enterprise integration · 2024", status: "At work", title: "ERP Integration Tool", desc: "a3ERP and external systems did not talk to each other. This C# and .NET tool synchronises data between them through DLLs and SQL views, logging every movement.", chips: ["Bidirectional sync", "Custom DLLs", "SQL views", "Logging & monitoring"], hardTitle: "Traceability", hard: "Knowing which data moved, when, and whether anything failed: sync designed to be audited, not just to work.", tech: ["C#", ".NET", "SQL", "a3ERP", "DLL"] },
-      { n: "02", kind: "Backend · 2024", status: "Project", title: "Spring Boot REST API", desc: "REST API built with Spring Boot, JPA and PostgreSQL for enterprise data CRUD operations, documented with Swagger/OpenAPI.", chips: ["Enterprise CRUD", "JPA / Hibernate", "HikariCP", "Swagger / OpenAPI"], hardTitle: "Predictable persistence", hard: "Connection pooling, authentication and unit and integration tests so the API behaves the same in every environment.", tech: ["Java", "Spring Boot", "PostgreSQL", "JPA", "Hibernate", "REST"] },
-      { n: "03", kind: "Web application · 2024", status: "Project", title: "Hotel Reservation System", desc: "Web application to manage rooms, availability, reservations and clients, with an admin panel.", chips: ["Rooms & availability", "Date-based bookings", "Admin panel", "Relational PostgreSQL"], hardTitle: "Consistent availability", hard: "Two bookings must never claim the same room on the same dates: the data model rules.", tech: ["Java", "Spring Boot", "PostgreSQL", "HTML", "CSS", "JavaScript"] },
-      { n: "04", kind: "Android game · 2024", status: "Personal", title: "DinoInvasion", desc: "Personal project: arcade mobile game built with Android Canvas and dinosaur characters, with touch controls.", chips: ["Android Canvas", "Arcade mechanics", "Touch controls", "Built for mobile"], hardTitle: "Drawing every frame", hard: "No game engine: the game loop, rendering and collisions are hand-written on Canvas.", tech: ["Java", "Android", "Canvas"] },
+      { n: "02", kind: "Backend · Web application · 2024", status: "Project", title: "Hotel Reservation System", desc: "Web application to manage rooms, availability, reservations and clients, with an admin panel.", chips: ["Rooms & availability", "Date-based bookings", "Admin panel", "Relational PostgreSQL"], hardTitle: "Consistent availability", hard: "Two bookings must never claim the same room on the same dates: the data model rules.", tech: ["Java", "Spring Boot", "PostgreSQL", "HTML", "CSS", "JavaScript"] },
+      { n: "03", kind: "Android game · 2024", status: "Personal", title: "DinoInvasion", desc: "Personal project: arcade mobile game built with Android Canvas and dinosaur characters, with touch controls.", chips: ["Android Canvas", "Arcade mechanics", "Touch controls", "Built for mobile"], hardTitle: "Drawing every frame", hard: "No game engine: the game loop, rendering and collisions are hand-written on Canvas.", tech: ["Java", "Android", "Canvas"] },
     ],
-    labEyebrow: "My stack in action", labTitle: "Lab",
-    labText: "Three pieces of my day-to-day work, running in your browser: ERP synchronisation, SQL views and a REST API.",
+    labEyebrow: "Come and play", labTitle: "Lab",
+    labText: "Three interactive pieces from my world: an email that becomes an a3ERP order, a real Excel/CSV converter, and automations born from a sentence. AI here is a hobby, not my job.",
     trajEyebrow: "Experience", trajTitle: "My path, step by step",
     trajText: "Move the playhead to travel the timeline.",
     aboutEyebrow: "About me", aboutTitle: "Hi, I'm César",
-    about: "Junior backend developer in Madrid. My current work is C#, .NET and a3ERP integrations at Pool Informático (Grupo iUNiS), applying AI and automation to concrete business processes. Before that I was at Informática MAIS, in Talavera de la Reina, working with Java and backend technologies.",
+    about: "Junior backend developer in Madrid. My current work is C#, .NET, SQL and a3ERP integrations at Pool Informático (Grupo iUNiS). Before that I was at Informática MAIS, in Talavera de la Reina, working with Java and backend technologies. AI is not part of my job: it is my hobby, and I experiment with it in personal projects like the ones in the lab.",
     about2: "I care about understanding the business before coding: connecting systems, synchronising data and adapting the ERP to how each company works.",
     base: "Base", baseVal: "Madrid, Spain", work: "Work", workVal: "Pool Informático · Grupo iUNiS",
-    stats: [["4", "projects"], ["20", "technologies in my stack"]],
+    stats: [["3", "projects"], ["18", "technologies in my stack"]],
     contactEyebrow: "Contact", contactTitle: "Reach out if you want.",
     contactText: "If you have a project, an idea, or just want to talk tech, send me a message. I reply faster to email than LinkedIn.",
     email: "Send email", footer: "Built with Next.js, TypeScript and Tailwind CSS. No templates.",
@@ -77,7 +75,7 @@ const t = {
   },
 } as const;
 
-const skills = ["C#", ".NET", "a3ERP", "SQL", "Java", "Spring Boot", "PostgreSQL", "React", "TypeScript", "Tailwind CSS", "Git", "Docker", "Linux", "REST APIs", "Hibernate", "MySQL", "IA aplicada", "Automatización"];
+const skills = ["C#", ".NET", "a3ERP", "SQL", "Java", "Spring Boot", "PostgreSQL", "React", "TypeScript", "Tailwind CSS", "Git", "Docker", "Linux", "REST APIs", "Hibernate", "MySQL", "IA (hobby)", "Automatización (hobby)"];
 
 function SyncDemo({ locale }: { locale: Locale }) {
   const [log, setLog] = useState<string[]>([]);
@@ -96,15 +94,6 @@ function SyncDemo({ locale }: { locale: Locale }) {
     <div className="mono text-sm mt-4 min-h-24 term">
       {log.length ? log.map((l, i) => <div key={i}>› {l}</div>) : <div className="opacity-60">› …</div>}
     </div>
-  </div>;
-}
-
-function ApiDemo({ locale }: { locale: Locale }) {
-  const [out, setOut] = useState("");
-  const call = (m: string) => setOut(JSON.stringify({ method: m, path: "/api/clientes", status: m === "POST" ? 201 : 200, framework: "Spring Boot", db: "PostgreSQL" }, null, 2));
-  return <div>
-    <div className="flex gap-2 flex-wrap">{["GET", "POST", "PUT", "DELETE"].map(m => <button key={m} onClick={() => call(m)} className="chip mono hover:bg-[#c9f2d4]">{m} /api/clientes</button>)}</div>
-    <pre className="mono text-sm mt-4 min-h-28 term overflow-auto">{out || "// Swagger/OpenAPI · JPA · HikariCP"}</pre>
   </div>;
 }
 
@@ -132,19 +121,173 @@ function DinoDemo({ locale }: { locale: Locale }) {
   </div>;
 }
 
-const demos = [SyncDemo, ApiDemo, HotelDemo, DinoDemo];
+const demos = [SyncDemo, HotelDemo, DinoDemo];
+
+function EmailOrderDemo({ locale }: { locale: Locale }) {
+  const es = locale === "es";
+  const samples = es ? [
+    { from: "Comerciales García S.L.", text: "Hola César, mándame 20 cajas de tornillos M6 y 5 paquetes de tuercas para el viernes, a la dirección de siempre. Gracias, Marta" },
+    { from: "Talleres Ruiz", text: "Buenas, necesitamos 3 bidones de aceite 10W40 y 12 filtros de aire. Si puede ser, entrega el lunes en el taller. Un saludo, Jorge" },
+    { from: "Hotel Mirador", text: "Hola, para el evento del sábado: 40 botellas de agua, 15 de vino tinto y 10 cajas de servilletas. Factura a nombre del hotel, por favor." },
+  ] : [
+    { from: "García Trading Ltd.", text: "Hi César, please send 20 boxes of M6 screws and 5 packs of nuts by Friday, to the usual address. Thanks, Marta" },
+    { from: "Ruiz Workshops", text: "Hello, we need 3 drums of 10W40 oil and 12 air filters. Delivery on Monday at the workshop if possible. Best, Jorge" },
+    { from: "Mirador Hotel", text: "Hi, for Saturday's event: 40 bottles of water, 15 of red wine and 10 boxes of napkins. Invoice to the hotel, please." },
+  ];
+  const [idx, setIdx] = useState(0);
+  const [custom, setCustom] = useState("");
+  const [order, setOrder] = useState<null | { client: string; items: [string, string][]; date: string; notes: string[] }>(null);
+  const parse = (text: string, from: string) => {
+    const items: [string, string][] = [];
+    const re = /(\d+)\s+([a-záéíóúñ]+(?:\s+(?:de|of)\s+)?[a-záéíóúñ0-9 ]*?)(?=,| y \d| and \d|\.| para | by |\.|$)/gi;
+    let m; const seen = new Set<string>();
+    while ((m = re.exec(text)) && items.length < 5) {
+      const name = m[2].trim().replace(/\s+/g, " ");
+      if (name.length > 2 && !seen.has(name)) { seen.add(name); items.push([m[1], name]); }
+    }
+    const days = es ? ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"] : ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
+    const day = days.find(d => text.toLowerCase().includes(d));
+    const notes: string[] = [];
+    if (/dirección de siempre|usual address/i.test(text)) notes.push(es ? "Dirección: la habitual del cliente en a3ERP" : "Address: customer's usual one in a3ERP");
+    if (/factura|invoice/i.test(text)) notes.push(es ? "Facturación indicada en el correo" : "Invoicing noted in the email");
+    setOrder({ client: from, items: items.length ? items : [["1", es ? "artículo sin identificar (revisar)" : "unidentified item (review)"]], date: day ? (es ? `Entrega: ${day}` : `Delivery: ${day}`) : (es ? "Entrega: sin fecha, a confirmar" : "Delivery: no date, to confirm"), notes });
+  };
+  return <div className="flex flex-col gap-3">
+    <div className="flex gap-2 flex-wrap">{samples.map((s, i) => <button key={i} onClick={() => { setIdx(i); setOrder(null); }} className={`chip ${idx === i && !custom ? "!bg-[#c9f2d4]" : ""}`}>{s.from}</button>)}</div>
+    <div className="term" style={{ minHeight: 0, whiteSpace: "pre-wrap" }}>{es ? "De" : "From"}: {samples[idx].from}{"\n"}{custom || samples[idx].text}</div>
+    <textarea value={custom} onChange={e => setCustom(e.target.value)} rows={2} placeholder={es ? "…o pega aquí tu propio correo de pedido" : "…or paste your own order email here"}
+      style={{ background: "var(--papel)", border: "1px solid var(--linea)", borderRadius: 12, padding: "10px 14px", color: "var(--tinta)", width: "100%", font: "inherit", fontSize: ".92rem" }} />
+    <button className="btn btn-negro btn-s" style={{ alignSelf: "flex-start" }} onClick={() => parse(custom || samples[idx].text, samples[idx].from)}>
+      {es ? "Convertir en pedido a3ERP →" : "Turn into an a3ERP order →"}</button>
+    {order && <div className="reveal" style={{ background: "var(--papel)", border: "1px solid var(--linea)", borderRadius: 16, padding: 16 }}>
+      <p className="mono" style={{ fontSize: ".8rem", color: "var(--lila2)", fontWeight: 700 }}>{es ? "PEDIDO a3ERP · borrador" : "a3ERP ORDER · draft"}</p>
+      <p style={{ marginTop: 8 }}><strong>{es ? "Cliente" : "Customer"}:</strong> {order.client} <span className="chip mono" style={{ fontSize: ".72rem" }}>{es ? "← remitente" : "← sender"}</span></p>
+      <ul style={{ margin: "10px 0 0 18px", listStyle: "disc" }}>
+        {order.items.map(([q, n], i) => <li key={i}><strong>{q} ×</strong> {n} <span className="chip mono" style={{ fontSize: ".72rem" }}>{es ? "← texto del correo" : "← email text"}</span></li>)}
+      </ul>
+      <p style={{ marginTop: 10 }}>{order.date}</p>
+      {order.notes.map(n => <p key={n} style={{ color: "var(--tinta2)", fontSize: ".92rem" }}>· {n}</p>)}
+      <p style={{ marginTop: 10, color: "var(--tinta2)", fontSize: ".88rem" }}>{es ? "Demo en el navegador: en real, esto lo haría un modelo de IA revisado por una persona antes de entrar en el ERP." : "Browser demo: for real, an AI model would do this, reviewed by a person before entering the ERP."}</p>
+    </div>}
+  </div>;
+}
+
+type Fmt = "xlsx" | "xls" | "csv";
+function ConverterDemo({ locale }: { locale: Locale }) {
+  const es = locale === "es";
+  const [fileName, setFileName] = useState("");
+  const [rows, setRows] = useState<unknown[][] | null>(null);
+  const [target, setTarget] = useState<Fmt>("csv");
+  const [msg, setMsg] = useState("");
+  const sample = es
+    ? [["Cliente", "Artículo", "Cantidad", "Precio"], ["Comerciales García", "Tornillos M6 (caja)", 20, 4.5], ["Talleres Ruiz", "Aceite 10W40 (bidón)", 3, 38.9], ["Hotel Mirador", "Agua 1,5L (botella)", 40, 0.6]]
+    : [["Customer", "Item", "Quantity", "Price"], ["García Trading", "M6 screws (box)", 20, 4.5], ["Ruiz Workshops", "10W40 oil (drum)", 3, 38.9], ["Mirador Hotel", "Water 1.5L (bottle)", 40, 0.6]];
+  const load = async (f: File) => {
+    try {
+      const XLSX = await import("xlsx");
+      const wb = f.name.toLowerCase().endsWith(".csv")
+        ? XLSX.read((await f.text()).replace(/^\ufeff/, ""), { type: "string" })
+        : XLSX.read(await f.arrayBuffer(), { type: "array" });
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      const data = XLSX.utils.sheet_to_json<unknown[]>(ws, { header: 1 });
+      setRows(data); setFileName(f.name);
+      setMsg(es ? `${f.name}: ${data.length} filas leídas. Elige formato destino y descarga.` : `${f.name}: ${data.length} rows read. Pick a target format and download.`);
+    } catch { setMsg(es ? "No pude leer ese archivo. Prueba con .xlsx, .xls o .csv." : "Could not read that file. Try .xlsx, .xls or .csv."); }
+  };
+  const convert = async () => {
+    const XLSX = await import("xlsx");
+    const data = rows ?? sample;
+    const ws = XLSX.utils.aoa_to_sheet(data as never[][]);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, es ? "Datos" : "Data");
+    const base = (fileName || (es ? "ejemplo-pedidos" : "sample-orders")).replace(/\.(xlsx|xls|csv)$/i, "");
+    if (target === "csv") {
+      const csv = XLSX.utils.sheet_to_csv(ws);
+      const url = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }));
+      const a = document.createElement("a"); a.href = url; a.download = base + ".csv"; a.click(); URL.revokeObjectURL(url);
+    } else {
+      XLSX.writeFile(wb, base + "." + target, { bookType: target });
+    }
+    setMsg(es ? `Descargado ${base}.${target} · ${data.length} filas · convertido en tu navegador, sin subir nada.` : `Downloaded ${base}.${target} · ${data.length} rows · converted in your browser, nothing uploaded.`);
+  };
+  return <div className="flex flex-col gap-3">
+    <label className="chip" style={{ cursor: "pointer", alignSelf: "flex-start" }}>
+      📄 {fileName || (es ? "Sube un .xlsx, .xls o .csv" : "Upload an .xlsx, .xls or .csv")}
+      <input type="file" accept=".xlsx,.xls,.csv" hidden onChange={e => e.target.files?.[0] && load(e.target.files[0])} />
+    </label>
+    <div className="term" style={{ minHeight: 0, overflowX: "auto" }}>
+      {(rows ?? sample).slice(0, 5).map((r, i) => <div key={i}>{(r as unknown[]).join("  ·  ")}</div>)}
+      {!rows && <div style={{ opacity: .65 }}>{es ? "(datos de ejemplo: pedidos)" : "(sample data: orders)"}</div>}
+    </div>
+    <div className="flex gap-2 flex-wrap items-center">
+      <span style={{ fontWeight: 600 }}>{es ? "Convertir a" : "Convert to"}</span>
+      {(["xlsx", "xls", "csv"] as Fmt[]).map(f => <button key={f} onClick={() => setTarget(f)} className={`chip mono ${target === f ? "!bg-[#c9f2d4]" : ""}`}>.{f}</button>)}
+      <button className="btn btn-negro btn-s" onClick={convert}>{es ? "Descargar" : "Download"} ↓</button>
+    </div>
+    {msg && <p style={{ color: "var(--tinta2)", fontSize: ".92rem" }}>{msg}</p>}
+    <p style={{ color: "var(--tinta2)", fontSize: ".88rem" }}>{es ? "Conversión real con SheetJS, en cualquier dirección: xlsx ⇄ xls ⇄ csv. Tu archivo no sale del navegador." : "Real conversion with SheetJS, any direction: xlsx ⇄ xls ⇄ csv. Your file never leaves the browser."}</p>
+  </div>;
+}
+
+function AutomationDemo({ locale }: { locale: Locale }) {
+  const es = locale === "es";
+  const presets = es
+    ? ["Cada lunes avísame de clientes sin comprar en 60 días", "Cuando un artículo baje de 10 unidades, crea un aviso de compra", "Cada mañana resume los pedidos pendientes de servir"]
+    : ["Every Monday, tell me about customers who haven't bought in 60 days", "When an item drops below 10 units, create a purchase alert", "Every morning, summarise orders pending delivery"];
+  const [phrase, setPhrase] = useState(presets[0]);
+  const [flow, setFlow] = useState<null | { nodes: [string, string][]; result: string }>(null);
+  const build = () => {
+    const p = phrase.toLowerCase();
+    const trigger = /lunes|monday/.test(p) ? (es ? "Cada lunes · 08:00" : "Every Monday · 08:00")
+      : /mañana|morning/.test(p) ? (es ? "Cada mañana · 07:30" : "Every morning · 07:30")
+      : /cuando|when/.test(p) ? (es ? "Al cambiar el stock" : "When stock changes")
+      : (es ? "Programado" : "Scheduled");
+    const query = /cliente|customer/.test(p) ? "SELECT cliente, MAX(fecha) FROM pedidos GROUP BY cliente"
+      : /artículo|item|stock|unidades|units/.test(p) ? "SELECT artículo, stock FROM almacén"
+      : "SELECT * FROM pedidos WHERE estado = 'pendiente'";
+    const cond = /60/.test(p) ? (es ? "Sin comprar hace > 60 días" : "No purchase in > 60 days")
+      : /10/.test(p) ? (es ? "Stock < 10 unidades" : "Stock < 10 units")
+      : (es ? "Hay resultados" : "There are results");
+    const result = /cliente|customer/.test(p)
+      ? (es ? "Simulación: 7 clientes cumplen la condición (García, Ruiz, Mirador…). Aviso listo para enviar." : "Simulation: 7 customers match (García, Ruiz, Mirador…). Alert ready to send.")
+      : /artículo|item|stock|unidades|units/.test(p)
+      ? (es ? "Simulación: 4 artículos bajo mínimo. Aviso de compra creado." : "Simulation: 4 items below minimum. Purchase alert created.")
+      : (es ? "Simulación: 12 pedidos pendientes, 3 urgentes. Resumen listo." : "Simulation: 12 pending orders, 3 urgent. Summary ready.");
+    setFlow({ nodes: [[es ? "Disparador" : "Trigger", trigger], [es ? "Consulta" : "Query", query], [es ? "Condición" : "Condition", cond], [es ? "Aviso" : "Alert", es ? "Correo / mensaje con el resultado" : "Email / message with the result"]], result });
+  };
+  return <div className="flex flex-col gap-3">
+    <div className="flex gap-2 flex-wrap">{presets.map(p => <button key={p} onClick={() => { setPhrase(p); setFlow(null); }} className={`chip ${phrase === p ? "!bg-[#c9f2d4]" : ""}`} style={{ textAlign: "left" }}>{p}</button>)}</div>
+    <input type="text" value={phrase} onChange={e => setPhrase(e.target.value)} aria-label={es ? "Frase de automatización" : "Automation phrase"} />
+    <button className="btn btn-negro btn-s" style={{ alignSelf: "flex-start" }} onClick={build}>{es ? "Construir automatización →" : "Build automation →"}</button>
+    {flow && <div className="reveal flex flex-col gap-2">
+      {flow.nodes.map(([k, v], i) => <div key={k} className="flex items-center gap-3">
+        <span className="chip mono" style={{ minWidth: 104, justifyContent: "center", background: ["#8ec5ff", "#ffe066", "#ff9fd0", "#8fe3a8"][i] }}>{k}</span>
+        <span className="mono" style={{ fontSize: ".85rem", overflowWrap: "anywhere" }}>{v}</span>
+        {i < flow.nodes.length - 1 && <span aria-hidden>↓</span>}
+      </div>)}
+      <p style={{ color: "var(--tinta2)", fontSize: ".92rem" }}>{flow.result}</p>
+      <p style={{ color: "var(--tinta2)", fontSize: ".88rem" }}>{es ? "Demo en el navegador; mi hobby con la IA va por aquí: automatizar lo repetitivo en casa y en proyectos personales." : "Browser demo; my AI hobby looks like this: automating repetitive stuff at home and in personal projects."}</p>
+    </div>}
+  </div>;
+}
 
 function Lab({ locale }: { locale: Locale }) {
-  const [sql, setSql] = useState("clientes");
-  const rows: Record<string, string[]> = { clientes: ["128 clientes activos", "Vista SQL: vw_clientes"], pedidos: ["Pedidos sincronizados con a3ERP", "Vista SQL: vw_pedidos"], stock: ["Stock por almacén", "Vista SQL: vw_stock"] };
+  const es = locale === "es";
   const card = "lab-ficha";
-  const head = (tech: string, desc: string) => <div><code className="mono text-sm bg-[#19171c] text-[#c9f2d4] px-2 py-1 rounded-lg">{tech}</code><p className="mt-2 text-[#626268]">{desc}</p></div>;
+  const head = (tech: string, title: string, desc: string) => <div>
+    <code className="mono text-sm bg-[#19171c] text-[#c9f2d4] px-2 py-1 rounded-lg">{tech}</code>
+    <h3 className="display" style={{ fontSize: "1.35rem", marginTop: 12 }}>{title}</h3>
+    <p className="mt-2 text-[#626268]">{desc}</p></div>;
   return <div className="lab-grid">
-    <div className={card}>{head("ERP · C#/.NET · a3ERP", locale === "es" ? "Sincronización con registro de cada movimiento." : "Synchronisation with every movement logged.")}<SyncDemo locale={locale} /></div>
-    <div className={card}>{head("SQL Views · a3ERP", locale === "es" ? "Elige una vista y mira qué devuelve." : "Pick a view and see what it returns.")}
-      <div className="flex gap-2 flex-wrap">{Object.keys(rows).map(k => <button key={k} onClick={() => setSql(k)} className={`chip mono ${sql === k ? "!bg-[#c9f2d4]" : ""}`}>vw_{k}</button>)}</div>
-      <div className="mono text-sm bg-[#19171c] text-[#c9f2d4] rounded-xl p-3">{rows[sql].map(r => <div key={r}>› {r}</div>)}</div></div>
-    <div className={card}>{head("REST · Spring Boot", locale === "es" ? "Prueba los métodos de la API." : "Try the API methods.")}<ApiDemo locale={locale} /></div>
+    <div className={card}>{head(es ? "Correo → a3ERP" : "Email → a3ERP", es ? "De un correo a un pedido" : "From an email to an order",
+      es ? "Elige un correo de cliente y conviértelo en pedido estructurado, campo a campo." : "Pick a customer email and turn it into a structured order, field by field.")}
+      <EmailOrderDemo locale={locale} /></div>
+    <div className={card}>{head("XLSX ⇄ XLS ⇄ CSV", es ? "Conversor de formatos" : "Format converter",
+      es ? "Sube una hoja de cálculo y descárgala en otro formato. De verdad, aquí mismo." : "Upload a spreadsheet and download it in another format. For real, right here.")}
+      <ConverterDemo locale={locale} /></div>
+    <div className={card}>{head(es ? "Frase → flujo" : "Sentence → flow", es ? "Automatizaciones desde una frase" : "Automations from a sentence",
+      es ? "Describe la tarea repetitiva y mira el flujo que la haría sola." : "Describe the repetitive task and see the flow that would do it alone.")}
+      <AutomationDemo locale={locale} /></div>
   </div>;
 }
 
@@ -178,8 +321,8 @@ const mascots = {
     </svg>),
 };
 
-const demoBg = ["#b593ff", "#8ec5ff", "#ffab6b", "#8fe3a8"];
-const numColors = ["#ff6b5c", "#4a90e2", "#ffab6b", "#a27bff"];
+const demoBg = ["#b593ff", "#ffab6b", "#8fe3a8"];
+const numColors = ["#ff6b5c", "#ffab6b", "#a27bff"];
 
 export default function Portfolio({ locale }: { locale: Locale }) {
   const c = t[locale];
@@ -194,22 +337,20 @@ export default function Portfolio({ locale }: { locale: Locale }) {
   }, []);
   const timeline = es ? [
     ["Sep 2024 – Dic 2024", "Informática MAIS", "Prácticas de desarrollo en Talavera de la Reina: Java y tecnologías backend en equipo.", ["Java", "Backend"]],
-    ["2024", "Proyectos propios", "API REST con Spring Boot, sistema de reservas de hotel y DinoInvasion para Android.", ["Spring Boot", "PostgreSQL", "Android"]],
-    ["Jun 2025 – Actualidad", "Pool Informático · Grupo iUNiS", "Desarrollador junior en Madrid: soluciones empresariales e integraciones a3ERP con C#, .NET y SQL, e IA aplicada a procesos.", ["C#", ".NET", "a3ERP", "SQL", "IA aplicada"]],
+    ["2024", "Proyectos propios", "Sistema de reservas de hotel y DinoInvasion para Android; la IA, como hobby en proyectos personales.", ["Spring Boot", "PostgreSQL", "Android"]],
+    ["Jun 2025 – Actualidad", "Pool Informático · Grupo iUNiS", "Desarrollador junior en Madrid: soluciones empresariales e integraciones a3ERP con C#, .NET y SQL.", ["C#", ".NET", "a3ERP", "SQL"]],
   ] : [
     ["Sep 2024 – Dec 2024", "Informática MAIS", "Development internship in Talavera de la Reina: Java and backend technologies in a team.", ["Java", "Backend"]],
-    ["2024", "Own projects", "Spring Boot REST API, hotel reservation system and DinoInvasion for Android.", ["Spring Boot", "PostgreSQL", "Android"]],
-    ["Jun 2025 – Present", "Pool Informático · Grupo iUNiS", "Junior developer in Madrid: enterprise solutions and a3ERP integrations with C#, .NET and SQL, plus applied AI.", ["C#", ".NET", "a3ERP", "SQL", "Applied AI"]],
+    ["2024", "Own projects", "Hotel reservation system and DinoInvasion for Android; AI as a hobby in personal projects.", ["Spring Boot", "PostgreSQL", "Android"]],
+    ["Jun 2025 – Present", "Pool Informático · Grupo iUNiS", "Junior developer in Madrid: enterprise solutions and a3ERP integrations with C#, .NET and SQL.", ["C#", ".NET", "a3ERP", "SQL"]],
   ];
   const ids = ["proyectos", "laboratorio", "trayectoria", "sobre-mi", "contacto"];
   const metrics: [string, string][][] = es ? [
     [["C#/.NET", "herramienta de sincronización"], ["DLL", "integración con a3ERP"], ["SQL", "vistas de datos"], ["Log", "cada movimiento registrado"]],
-    [["REST", "endpoints documentados"], ["JPA", "persistencia con Hibernate"], ["PostgreSQL", "base de datos"], ["Swagger", "OpenAPI"]],
     [["Habitaciones", "y disponibilidad"], ["Reservas", "por fechas"], ["Clientes", "gestión completa"], ["Admin", "panel de control"]],
     [["Canvas", "dibujo a mano"], ["Android", "controles táctiles"], ["Arcade", "mecánicas clásicas"], ["Java", "sin motor gráfico"]],
   ] : [
     [["C#/.NET", "sync tool"], ["DLL", "a3ERP integration"], ["SQL", "data views"], ["Log", "every movement recorded"]],
-    [["REST", "documented endpoints"], ["JPA", "Hibernate persistence"], ["PostgreSQL", "database"], ["Swagger", "OpenAPI"]],
     [["Rooms", "and availability"], ["Bookings", "by date"], ["Clients", "full management"], ["Admin", "control panel"]],
     [["Canvas", "hand-drawn"], ["Android", "touch controls"], ["Arcade", "classic mechanics"], ["Java", "no game engine"]],
   ];
@@ -232,7 +373,7 @@ export default function Portfolio({ locale }: { locale: Locale }) {
     <section id="inicio" className="hero">
       <div className="hero-fondo" aria-hidden />
       <div className="wrap hero-centro reveal">
-        <a href="#proyectos" className="pill" style={{ marginBottom: "clamp(28px,4vw,40px)" }}><strong>{es ? "Lo último:" : "Latest:"}</strong>&nbsp;{es ? "integraciones a3ERP con IA aplicada" : "a3ERP integrations with applied AI"}&nbsp;<span style={{ color: "var(--lila2)", fontWeight: 650 }}>{c.see} →</span></a>
+        <a href="#proyectos" className="pill" style={{ marginBottom: "clamp(28px,4vw,40px)" }}><strong>{es ? "Lo último:" : "Latest:"}</strong>&nbsp;{es ? "integraciones a3ERP en Pool Informático" : "a3ERP integrations at Pool Informático"}&nbsp;<span style={{ color: "var(--lila2)", fontWeight: 650 }}>{c.see} →</span></a>
         <div style={{ height: 0, position: "relative", width: "min(900px,100%)" }}>
           <span className="hidden sm:block" style={{ position: "absolute", left: "24%", top: -58 }}>{mascots.square(84)}</span>
         </div>
@@ -244,7 +385,7 @@ export default function Portfolio({ locale }: { locale: Locale }) {
         </div>
         <p style={{ marginTop: 44, color: "var(--tinta2)", fontSize: "1.05rem" }}><strong style={{ color: "var(--tinta)" }}>{c.count}</strong> {c.countText}</p>
         <div className="marcas" style={{ marginTop: 20, width: "100%" }}>
-          {c.projects.map((p, i) => <a key={p.n} href={"#p" + p.n} className="marca-prod"><i style={{ background: demoBg[i] }} />{["Integración ERP","API Spring Boot","Reservas Hotel","DinoInvasion"][i]}</a>)}
+          {c.projects.map((p, i) => <a key={p.n} href={"#p" + p.n} className="marca-prod"><i style={{ background: demoBg[i] }} />{["Integración ERP","Reservas Hotel","DinoInvasion"][i]}</a>)}
         </div>
         <p style={{ marginTop: 40, maxWidth: "62ch", fontSize: "1.12rem", color: "var(--tinta2)", lineHeight: 1.55 }}>{c.intro}</p>
       </div>
@@ -280,7 +421,7 @@ export default function Portfolio({ locale }: { locale: Locale }) {
           <h2 className="h1">{es ? "No son capturas. Pruébalos aquí mismo" : "Not screenshots. Try them right here"}</h2>
           <p>{es ? "Cada demo corre en tu navegador con la misma idea del proyecto real." : "Each demo runs in your browser with the same idea as the real project."}</p>
         </div>
-        {c.projects.map((p, i) => { const Demo = demos[i]; return <article key={p.n} id={"p" + p.n} className={i === 3 ? "destacado destacado-compacto" : "destacado"}>
+        {c.projects.map((p, i) => { const Demo = demos[i]; return <article key={p.n} id={"p" + p.n} className={i === 2 ? "destacado destacado-compacto" : "destacado"}>
           <div className="dest-cabeza">
             <div>
               <p className="eyebrow"><span className="num" style={{ background: numColors[i], color: "#19171c" }}>{p.n}</span>{p.kind}<span className="estado"><i />{p.status}</span></p>
