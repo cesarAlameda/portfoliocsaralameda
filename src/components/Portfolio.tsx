@@ -7,10 +7,10 @@ const t = {
   es: {
     latest: "Lo último: integraciones a3ERP en Pool Informático", see: "Ver",
     heroTitleA: "Sistemas que", heroTitleB: "se conectan.",
-    hero: "Soy César Alameda. Construyo backend e integraciones empresariales en Madrid: C#, .NET y a3ERP en el trabajo diario, con base en Java, Spring Boot y PostgreSQL.",
+    hero: "Soy César Alameda. Construyo backend e integraciones empresariales en Madrid: C#, .NET y a3ERP en el trabajo diario, apoyándome en Claude Code como herramienta, con base en Java, Spring Boot y PostgreSQL.",
     viewProjects: "Ver proyectos", contact: "Contactar",
     count: "3 proyectos", countText: "entre integración ERP, reservas de hotel y un juego Android.",
-    intro: "Me gusta que los sistemas se hablen sin fricción: datos que viajan, se registran y se pueden auditar cuando algo falla. Fuera del trabajo, la IA es mi hobby: experimento con ella en proyectos personales.",
+    intro: "Me gusta que los sistemas se hablen sin fricción: datos que viajan, se registran y se pueden auditar cuando algo falla. En el trabajo uso la IA como herramienta —Claude Code entre otras— para programar; no hago integraciones con IA.",
     pillarsEyebrow: "De la necesidad al sistema", pillarsTitle: "Lo entiendo, lo conecto y lo dejo trazable",
     pillarsText: "Cada integración pasa por las mismas tres manos: entender el negocio, comprobar el código y auditar los datos.",
     pillars: [
@@ -25,11 +25,11 @@ const t = {
       { n: "03", kind: "Juego Android · 2024", status: "Personal", title: "DinoInvasion", desc: "Proyecto personal: videojuego arcade para móvil con Canvas de Android y personajes dinosaurio, con controles táctiles.", chips: ["Android Canvas", "Mecánicas arcade", "Controles táctiles", "Pensado para móvil"], hardTitle: "Dibujar cada fotograma", hard: "Sin motor gráfico: el bucle de juego, el renderizado y las colisiones se programan a mano sobre Canvas.", tech: ["Java", "Android", "Canvas"] },
     ],
     labEyebrow: "Para jugar un rato", labTitle: "Laboratorio",
-    labText: "Tres piezas interactivas de mi mundo: un correo que se convierte en pedido a3ERP, un conversor real de Excel y CSV, y automatizaciones que nacen de una frase. La IA aquí es hobby, no trabajo.",
+    labText: "Tres piezas interactivas de mi mundo: un correo que se convierte en pedido a3ERP, un conversor real de Excel y CSV, y automatizaciones que nacen de una frase. La IA aquí es herramienta que uso a diario, no integraciones para clientes.",
     trajEyebrow: "Trayectoria", trajTitle: "Mi recorrido, paso a paso",
     trajText: "Mueve el cabezal para recorrer la línea de tiempo.",
     aboutEyebrow: "Sobre mí", aboutTitle: "Hola, soy César",
-    about: "Desarrollador backend junior en Madrid. Mi trabajo actual está en C#, .NET, SQL e integraciones con a3ERP en Pool Informático (Grupo iUNiS). Antes pasé por Informática MAIS, en Talavera de la Reina, trabajando con Java y tecnologías backend. La IA no forma parte de mi trabajo: es mi hobby, y experimento con ella en proyectos personales como los del laboratorio.",
+    about: "Desarrollador backend junior en Madrid. Mi trabajo actual está en C#, .NET, SQL e integraciones con a3ERP en Pool Informático (Grupo iUNiS). Antes pasé por Informática MAIS, en Talavera de la Reina, trabajando con Java y tecnologías backend. Uso la IA en el trabajo como herramienta de mi día a día, con Claude Code entre otras; lo que no hago son integraciones con IA: mi trabajo es backend e integraciones empresariales.",
     about2: "Me importa entender el negocio antes de programar: conectar sistemas, sincronizar datos y adaptar el ERP a cómo trabaja cada empresa.",
     base: "Base", baseVal: "Madrid, España", work: "Trabajo", workVal: "Pool Informático · Grupo iUNiS",
     stats: [["3", "proyectos"], ["18", "tecnologías en mi stack"]],
@@ -42,10 +42,10 @@ const t = {
   en: {
     latest: "Latest: a3ERP integrations at Pool Informático", see: "View",
     heroTitleA: "Systems that", heroTitleB: "talk to each other.",
-    hero: "I'm César Alameda. I build backend and enterprise integrations in Madrid: C#, .NET and a3ERP day to day, with a background in Java, Spring Boot and PostgreSQL.",
+    hero: "I'm César Alameda. I build backend and enterprise integrations in Madrid: C#, .NET and a3ERP day to day, using Claude Code as a tool, with a background in Java, Spring Boot and PostgreSQL.",
     viewProjects: "View projects", contact: "Contact me",
     count: "3 projects", countText: "across ERP integration, hotel reservations and an Android game.",
-    intro: "I like systems that talk without friction: data that travels, gets logged and can be audited when something fails. Outside work, AI is my hobby: I experiment with it in personal projects.",
+    intro: "I like systems that talk without friction: data that travels, gets logged and can be audited when something fails. At work I use AI as a tool — Claude Code among others — to code; I don't build AI integrations.",
     pillarsEyebrow: "From need to system", pillarsTitle: "I understand it, connect it and make it traceable",
     pillarsText: "Every integration passes through the same three hands: understand the business, check the code and audit the data.",
     pillars: [
@@ -60,11 +60,11 @@ const t = {
       { n: "03", kind: "Android game · 2024", status: "Personal", title: "DinoInvasion", desc: "Personal project: arcade mobile game built with Android Canvas and dinosaur characters, with touch controls.", chips: ["Android Canvas", "Arcade mechanics", "Touch controls", "Built for mobile"], hardTitle: "Drawing every frame", hard: "No game engine: the game loop, rendering and collisions are hand-written on Canvas.", tech: ["Java", "Android", "Canvas"] },
     ],
     labEyebrow: "Come and play", labTitle: "Lab",
-    labText: "Three interactive pieces from my world: an email that becomes an a3ERP order, a real Excel/CSV converter, and automations born from a sentence. AI here is a hobby, not my job.",
+    labText: "Three interactive pieces from my world: an email that becomes an a3ERP order, a real Excel/CSV converter, and automations born from a sentence. AI here is a tool I use daily, not integrations I build for clients.",
     trajEyebrow: "Experience", trajTitle: "My path, step by step",
     trajText: "Move the playhead to travel the timeline.",
     aboutEyebrow: "About me", aboutTitle: "Hi, I'm César",
-    about: "Junior backend developer in Madrid. My current work is C#, .NET, SQL and a3ERP integrations at Pool Informático (Grupo iUNiS). Before that I was at Informática MAIS, in Talavera de la Reina, working with Java and backend technologies. AI is not part of my job: it is my hobby, and I experiment with it in personal projects like the ones in the lab.",
+    about: "Junior backend developer in Madrid. My current work is C#, .NET, SQL and a3ERP integrations at Pool Informático (Grupo iUNiS). Before that I was at Informática MAIS, in Talavera de la Reina, working with Java and backend technologies. I use AI at work as an everyday tool, Claude Code among others; what I don't do is AI integrations: my job is backend and enterprise integrations.",
     about2: "I care about understanding the business before coding: connecting systems, synchronising data and adapting the ERP to how each company works.",
     base: "Base", baseVal: "Madrid, Spain", work: "Work", workVal: "Pool Informático · Grupo iUNiS",
     stats: [["3", "projects"], ["18", "technologies in my stack"]],
@@ -76,7 +76,8 @@ const t = {
   },
 } as const;
 
-const skills = ["C#", ".NET", "a3ERP", "SQL", "Java", "Spring Boot", "PostgreSQL", "React", "TypeScript", "Tailwind CSS", "Git", "Docker", "Linux", "REST APIs", "Hibernate", "MySQL", "IA (hobby)", "Automatización (hobby)"];
+const skillsBase = ["C#", ".NET", "a3ERP", "SQL", "Java", "Spring Boot", "PostgreSQL", "React", "TypeScript", "Tailwind CSS", "Git", "Docker", "Linux", "REST APIs", "Hibernate", "MySQL"];
+const skills = { es: [...skillsBase, "Claude Code", "IA como herramienta"], en: [...skillsBase, "Claude Code", "AI as a tool"] };
 
 function SyncDemo({ locale }: { locale: Locale }) {
   const [log, setLog] = useState<string[]>([]);
@@ -200,7 +201,7 @@ function EmailOrderDemo({ locale }: { locale: Locale }) {
       </ul>
       <p style={{ marginTop: 10 }}>{order.date}</p>
       {order.notes.map(n => <p key={n} style={{ color: "var(--tinta2)", fontSize: ".92rem" }}>· {n}</p>)}
-      <p style={{ marginTop: 10, color: "var(--tinta2)", fontSize: ".88rem" }}>{es ? "Demo en el navegador: en real, esto lo haría un modelo de IA revisado por una persona antes de entrar en el ERP." : "Browser demo: for real, an AI model would do this, reviewed by a person before entering the ERP."}</p>
+      <p style={{ marginTop: 10, color: "var(--tinta2)", fontSize: ".88rem" }}>{es ? "Demo en el navegador de cómo aplico la IA como herramienta, siempre con revisión humana antes de tocar el ERP." : "Browser demo of how I apply AI as a tool, always with human review before touching the ERP."}</p>
     </div>}
   </div>;
 }
@@ -299,7 +300,7 @@ function AutomationDemo({ locale }: { locale: Locale }) {
         {i < flow.nodes.length - 1 && <span aria-hidden>↓</span>}
       </div>)}
       <p style={{ color: "var(--tinta2)", fontSize: ".92rem" }}>{flow.result}</p>
-      <p style={{ color: "var(--tinta2)", fontSize: ".88rem" }}>{es ? "Demo en el navegador; mi hobby con la IA va por aquí: automatizar lo repetitivo en casa y en proyectos personales." : "Browser demo; my AI hobby looks like this: automating repetitive stuff at home and in personal projects."}</p>
+      <p style={{ color: "var(--tinta2)", fontSize: ".88rem" }}>{es ? "Demo en el navegador; así uso la IA como herramienta en mi día a día: quitarme de encima lo repetitivo." : "Browser demo; this is how I use AI as a tool day to day: taking repetitive work off my plate."}</p>
     </div>}
   </div>;
 }
@@ -434,11 +435,11 @@ export default function Portfolio({ locale }: { locale: Locale }) {
   }, []);
   const timeline = es ? [
     ["Sep 2024 – Dic 2024", "Informática MAIS", "Prácticas de desarrollo en Talavera de la Reina: Java y tecnologías backend en equipo.", ["Java", "Backend"]],
-    ["2024", "Proyectos propios", "Sistema de reservas de hotel y DinoInvasion para Android; la IA, como hobby en proyectos personales.", ["Spring Boot", "PostgreSQL", "Android"]],
+    ["2024", "Proyectos propios", "Sistema de reservas de hotel y DinoInvasion para Android, y primeros experimentos de automatización.", ["Spring Boot", "PostgreSQL", "Android"]],
     ["Jun 2025 – Actualidad", "Pool Informático · Grupo iUNiS", "Desarrollador junior en Madrid: soluciones empresariales e integraciones a3ERP con C#, .NET y SQL.", ["C#", ".NET", "a3ERP", "SQL"]],
   ] : [
     ["Sep 2024 – Dec 2024", "Informática MAIS", "Development internship in Talavera de la Reina: Java and backend technologies in a team.", ["Java", "Backend"]],
-    ["2024", "Own projects", "Hotel reservation system and DinoInvasion for Android; AI as a hobby in personal projects.", ["Spring Boot", "PostgreSQL", "Android"]],
+    ["2024", "Own projects", "Hotel reservation system and DinoInvasion for Android, plus first automation experiments.", ["Spring Boot", "PostgreSQL", "Android"]],
     ["Jun 2025 – Present", "Pool Informático · Grupo iUNiS", "Junior developer in Madrid: enterprise solutions and a3ERP integrations with C#, .NET and SQL.", ["C#", ".NET", "a3ERP", "SQL"]],
   ];
   const ids = ["sobre-mi", "proyectos", "laboratorio", "trayectoria", "contacto"];
@@ -490,7 +491,7 @@ export default function Portfolio({ locale }: { locale: Locale }) {
         <div className="sobre-esc" data-revelar>
           <span className="pill mono sobre-flota" style={{ top: 22, left: 22, background: "var(--azul)", color: "#19171c" }}>C# · .NET</span>
           <span className="pill mono sobre-flota" style={{ top: 22, right: 22, background: "var(--amarillo)", color: "#19171c", animationDelay: ".7s" }}>a3ERP ⇄ SQL</span>
-          <span className="pill mono sobre-flota" style={{ bottom: 74, right: 22, background: "var(--rosa)", color: "#19171c", animationDelay: "1.2s" }}>{es ? "IA · hobby" : "AI · hobby"}</span>
+          <span className="pill mono sobre-flota" style={{ bottom: 74, right: 22, background: "var(--rosa)", color: "#19171c", animationDelay: "1.2s" }}>{es ? "IA · Claude Code" : "AI · Claude Code"}</span>
           <div className="flex items-end gap-2" aria-hidden>{mascots.square(110)}{mascots.circle(130)}{mascots.triangle(110)}</div>
           <span className="pill" style={{ position: "absolute", bottom: 22, left: "50%", transform: "translateX(-50%)", background: "var(--papel)", boxShadow: "0 8px 24px -10px rgb(20 16 30/.25)", whiteSpace: "nowrap" }}><strong>César Alameda</strong>&nbsp;· Madrid</span>
         </div>
@@ -502,14 +503,14 @@ export default function Portfolio({ locale }: { locale: Locale }) {
           <div className="sobre-resumen">
             <span><strong>{es ? "Trabajo" : "Job"}</strong>{es ? "Backend e integraciones a3ERP" : "Backend & a3ERP integrations"}</span>
             <span><strong>Stack</strong>C# · .NET · SQL · Java</span>
-            <span><strong>Hobby</strong>{es ? "IA y automatización" : "AI & automation"}</span>
+            <span><strong>{es ? "Herramientas" : "Tools"}</strong>{es ? "Claude Code e IA en el día a día" : "Claude Code & AI day to day"}</span>
           </div>
           <dl className="sobre-datos">
             <div><dt>{c.work}</dt><dd>{c.workVal}</dd></div>
             <div><dt>{c.base}</dt><dd>{c.baseVal}</dd></div>
           </dl>
           <div className="sobre-numeros">{c.stats.map(([n, l]) => <div key={l} className="numero"><Contador valor={+n} /><span>{l}</span></div>)}</div>
-          <div className="flex flex-wrap gap-2" style={{ marginTop: 26 }}>{skills.map(s => <span key={s} className="chip">{s}</span>)}</div>
+          <div className="flex flex-wrap gap-2" style={{ marginTop: 26 }}>{skills[locale].map(s => <span key={s} className="chip">{s}</span>)}</div>
         </div>
       </div>
     </section>
