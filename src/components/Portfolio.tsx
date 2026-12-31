@@ -5,7 +5,6 @@ import { flushSync } from "react-dom";
 type Locale = "es" | "en";
 const t = {
   es: {
-    latest: "Lo último: integraciones a3ERP en Pool Informático", see: "Ver",
     heroTitleA: "Sistemas que", heroTitleB: "se conectan.",
     hero: "Soy César Alameda. Construyo backend e integraciones empresariales en Madrid: C#, .NET y a3ERP en el trabajo diario, apoyándome en Claude Code como herramienta, con base en Java, Spring Boot y PostgreSQL.",
     viewProjects: "Ver proyectos", contact: "Contactar",
@@ -40,7 +39,6 @@ const t = {
     sync: "Sincronizar", syncDone: "Sincronización completa · 0 errores", run: "Ejecutar", jump: "Saltar",
   },
   en: {
-    latest: "Latest: a3ERP integrations at Pool Informático", see: "View",
     heroTitleA: "Systems that", heroTitleB: "talk to each other.",
     hero: "I'm César Alameda. I build backend and enterprise integrations in Madrid: C#, .NET and a3ERP day to day, using Claude Code as a tool, with a background in Java, Spring Boot and PostgreSQL.",
     viewProjects: "View projects", contact: "Contact me",
@@ -472,17 +470,16 @@ export default function Portfolio({ locale }: { locale: Locale }) {
     <section id="inicio" className="hero">
       <div className="hero-fondo" aria-hidden />
       <div className="wrap hero-centro">
-        <a href="#proyectos" className="pill" data-revelar style={{ marginBottom: "clamp(28px,4vw,40px)" }}><strong>{es ? "Lo último:" : "Latest:"}</strong>&nbsp;{es ? "integraciones a3ERP en Pool Informático" : "a3ERP integrations at Pool Informático"}&nbsp;<span style={{ color: "var(--lila2)", fontWeight: 650 }}>{c.see} <span className="flecha">→</span></span></a>
         <div style={{ height: 0, position: "relative", width: "min(900px,100%)" }}>
-          <span className="hidden sm:block" style={{ position: "absolute", left: "24%", top: -58 }}>{mascots.square(84)}</span>
+          <span className="hidden sm:block" style={{ position: "absolute", left: "24%", top: -34 }}>{mascots.square(84)}</span>
         </div>
-        <h1 className="hero-titulo" data-cinetico data-revelar style={{ ["--retraso" as never]: ".08s" }}>{es ? <><Cinetica>Backend en</Cinetica><br /><Cinetica>m</Cinetica>{mascots.circle(96)}<Cinetica>vimiento.</Cinetica></> : <><Cinetica>Backend in</Cinetica><br /><Cinetica>m</Cinetica>{mascots.circle(96)}<Cinetica>tion.</Cinetica></>}<span className="hidden sm:inline-block" style={{ marginLeft: 18, verticalAlign: "baseline" }}>{mascots.triangle(92)}</span></h1>
-        <p className="hero-bajada" data-revelar style={{ ["--retraso" as never]: ".16s" }}>{c.hero}</p>
-        <div className="flex flex-wrap justify-center gap-3" data-revelar style={{ marginTop: 32, ["--retraso" as never]: ".24s" }}>
+        <h1 className="hero-titulo" data-cinetico data-revelar>{es ? <><Cinetica>Backend en</Cinetica><br /><Cinetica>m</Cinetica>{mascots.circle(96)}<Cinetica>vimiento.</Cinetica></> : <><Cinetica>Backend in</Cinetica><br /><Cinetica>m</Cinetica>{mascots.circle(96)}<Cinetica>tion.</Cinetica></>}<span className="hidden sm:inline-block" style={{ marginLeft: 18, verticalAlign: "baseline" }}>{mascots.triangle(92)}</span></h1>
+        <p className="hero-bajada" data-revelar style={{ ["--retraso" as never]: ".08s" }}>{c.hero}</p>
+        <div className="flex flex-wrap justify-center gap-3" data-revelar style={{ marginTop: 24, ["--retraso" as never]: ".16s" }}>
           <a href="#proyectos" className="btn btn-lila btn-xl" data-magnetico><Rodillo>{c.viewProjects}</Rodillo></a>
           <button className="btn btn-xl" onClick={() => document.getElementById("laboratorio")?.scrollIntoView({ behavior: "smooth" })}>{es ? "Buscar" : "Search"} <kbd>Ctrl K</kbd></button>
         </div>
-        <p data-revelar style={{ marginTop: 44, color: "var(--tinta2)", fontSize: "1.05rem", ["--retraso" as never]: ".32s" }}><strong style={{ color: "var(--tinta)" }}>{c.count}</strong> {c.countText}</p>
+        <p data-revelar style={{ marginTop: 28, color: "var(--tinta2)", fontSize: "1.05rem", ["--retraso" as never]: ".24s" }}><strong style={{ color: "var(--tinta)" }}>{c.count}</strong> {c.countText}</p>
       </div>
     </section>
 
@@ -510,7 +507,7 @@ export default function Portfolio({ locale }: { locale: Locale }) {
             <div><dt>{c.base}</dt><dd>{c.baseVal}</dd></div>
           </dl>
           <div className="sobre-numeros">{c.stats.map(([n, l]) => <div key={l} className="numero"><Contador valor={+n} /><span>{l}</span></div>)}</div>
-          <div className="flex flex-wrap gap-2" style={{ marginTop: 26 }}>{skills[locale].map(s => <span key={s} className="chip">{s}</span>)}</div>
+          <div className="flex flex-wrap gap-2" style={{ marginTop: 20 }}>{skills[locale].map(s => <span key={s} className="chip">{s}</span>)}</div>
         </div>
       </div>
     </section>
@@ -568,11 +565,11 @@ export default function Portfolio({ locale }: { locale: Locale }) {
           <h2 className="h1">{c.trajTitle}</h2>
           <p>{c.trajText}</p>
         </div>
-        <div className="card" data-revelar style={{ padding: "clamp(24px,4vw,44px)" }}>
+        <div className="card" data-revelar style={{ padding: "clamp(20px,3vw,36px)" }}>
           <div className="flex justify-between mono" style={{ fontSize: ".8rem", color: "var(--tinta2)" }}><span>2024</span><span><strong style={{ color: "var(--tinta)" }}>{step + 1}</strong> / {timeline.length}</span><span>{es ? "Actualidad" : "Present"}</span></div>
           <input type="range" min={0} max={timeline.length - 1} step={1} value={step} onChange={e => setStep(+e.target.value)} aria-label={c.trajEyebrow} style={{ marginTop: 14 }} />
           <div className="flex gap-2" style={{ marginTop: 10 }}>{timeline.map((_, i) => <button key={i} onClick={() => setStep(i)} className="chip" style={i === step ? { background: "var(--tinta)", color: "var(--papel)" } : undefined}>{["MAIS", es ? "Proyectos" : "Projects", "Pool Informático"][i]}</button>)}</div>
-          <div key={step} className="reveal" style={{ marginTop: 28 }}>
+          <div key={step} className="reveal" style={{ marginTop: 20 }}>
             <p className="mono" style={{ fontSize: ".85rem", color: "var(--lila2)", fontWeight: 700 }}>{timeline[step][0]}</p>
             <h3 className="display" style={{ fontSize: "clamp(1.8rem,4vw,2.8rem)", marginTop: 6 }}>{timeline[step][1]}</h3>
             <p style={{ fontSize: "1.1rem", color: "var(--tinta2)", marginTop: 12, maxWidth: "62ch" }}>{timeline[step][2]}</p>
@@ -587,8 +584,8 @@ export default function Portfolio({ locale }: { locale: Locale }) {
       <div className="wrap" data-revelar>
         <p className="eyebrow" style={{ justifyContent: "center" }}>{c.contactEyebrow}</p>
         <h2 className="h1" style={{ fontSize: "clamp(3rem,8vw,6.5rem)" }}>{c.contactTitle}</h2>
-        <p style={{ marginTop: 22, fontSize: "1.15rem", color: "var(--tinta2)", maxWidth: "52ch", marginInline: "auto" }}>{c.contactText}</p>
-        <div className="flex flex-wrap justify-center gap-3" style={{ marginTop: 34 }}>
+        <p style={{ marginTop: 16, fontSize: "1.15rem", color: "var(--tinta2)", maxWidth: "52ch", marginInline: "auto" }}>{c.contactText}</p>
+        <div className="flex flex-wrap justify-center gap-3" style={{ marginTop: 26 }}>
           <a className="btn btn-lila btn-xl" href="mailto:cesaralamedabarquillo@gmail.com" data-magnetico><Rodillo>{c.email}</Rodillo></a>
           <a className="btn btn-xl" href="https://linkedin.com/in/césar-alameda-barquillo-b059882b0" target="_blank" rel="noreferrer" data-magnetico><Rodillo>LinkedIn ↗</Rodillo></a>
           <a className="btn btn-xl" href="https://github.com/cesarAlameda" target="_blank" rel="noreferrer" data-magnetico><Rodillo>GitHub ↗</Rodillo></a>
