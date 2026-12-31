@@ -140,3 +140,80 @@ section[id]{scroll-margin-top:84px}
 /* Proyectos sin bloque de métricas repetido: demo + lo difícil + stack */
 .bento{grid-template-rows:auto auto}
 .bento-demo{grid-row:auto}
+
+/* ===== Animaciones y transiciones (fidelidad con la referencia) =====
+   Easings medidos: salida suave, salida fuerte y resorte con sobreimpulso. */
+:root{--salida:cubic-bezier(.2,.7,.2,1);--salida-fuerte:cubic-bezier(.16,1,.3,1);
+--resorte:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1)}
+/* Aparición al hacer scroll: sube 26px, desenfoca 8px, .9s, con retraso escalonado */
+.js [data-revelar]{opacity:0;transform:translateY(26px);filter:blur(8px);
+ transition:opacity .9s var(--salida-fuerte),transform .9s var(--salida-fuerte),filter .9s var(--salida-fuerte);
+ transition-delay:var(--retraso,0s)}
+.js [data-revelar].visto,.revelar-todo [data-revelar]{opacity:1;transform:none;filter:none}
+/* Botones: resorte .5s, sin salto al hover, pulsación .96 en .08s, texto rodillo */
+.btn{transition:background-color .25s,transform .5s var(--resorte),box-shadow .25s}
+.btn:hover{transform:none}
+.btn:active{transform:scale(.96);transition-duration:.08s}
+.rodillo{position:relative;display:inline-block;overflow:hidden;line-height:1.3;color:transparent;vertical-align:top}
+.rodillo:before,.rodillo:after{content:attr(data-texto);position:absolute;inset:0;color:inherit;transition:transform .5s var(--salida-fuerte)}
+.btn-lila .rodillo:before,.btn-lila .rodillo:after{color:#19171c}
+.btn-negro .rodillo:before,.btn-negro .rodillo:after{color:var(--papel)}
+.btn:not(.btn-lila):not(.btn-negro) .rodillo:before,.btn:not(.btn-lila):not(.btn-negro) .rodillo:after{color:var(--tinta)}
+.rodillo:after{transform:translateY(110%)}
+.btn:hover .rodillo:before,.btn:focus-visible .rodillo:before{transform:translateY(-110%)}
+.btn:hover .rodillo:after,.btn:focus-visible .rodillo:after{transform:none}
+/* Logo: tercera forma también reacciona */
+.marca:hover .logo i:nth-child(3){transform:rotate(10deg) translate(-2px,2px)}
+/* Pill del hero: fondo .2s y flecha que avanza 3px */
+.pill{transition:background-color .2s}
+.pill:hover{background:var(--papel3)}
+.pill .flecha{display:inline-block;transition:transform .3s var(--resorte)}
+.pill:hover .flecha{transform:translateX(3px)}
+/* Chips: suben 2px con resorte */
+.chip{transition:background-color .2s,transform .3s var(--resorte)}
+@media(hover:hover){.chip:hover{transform:translateY(-2px)}}
+/* Estado: punto con latido de anillo cada 2s */
+.estado i{animation:latido 2s infinite}
+@keyframes latido{0%{box-shadow:0 0 0 0 rgb(25 161 90/.45)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+/* Tarjetas de proyecto y laboratorio: elevación suave al hover */
+.bento-demo>div{transition:transform .6s var(--salida-fuerte),box-shadow .4s}
+@media(hover:hover){.bento-demo:hover>div{transform:translateY(-4px) scale(1.015);box-shadow:0 40px 80px -24px rgb(20 16 30/.38)}
+.lab-ficha{transition:transform .5s var(--resorte),box-shadow .3s}
+.lab-ficha:hover{transform:translateY(-4px);box-shadow:0 24px 48px -24px rgb(20 16 30/.28)}}
+/* Titular cinético: letras con resorte y salto al tocarlas */
+.hero-titulo .palabra{display:inline-block;white-space:nowrap}
+.hero-titulo .k{display:inline-block;transition:transform .5s var(--resorte)}
+.hero-titulo .k.salta{animation:salto .5s var(--resorte)}
+@keyframes salto{0%{transform:none}40%{transform:translateY(-.14em) scale(1.06)}100%{transform:none}}
+/* Mascotas vivas: saludo 2.6s, piernas 1.8s, parpadeo 5.2s, pupilas que siguen */
+.mascota .m-saluda{animation:saludo 2.6s var(--salida) infinite}
+@keyframes saludo{0%,55%,100%{transform:rotate(0)}62%{transform:rotate(-22deg)}70%{transform:rotate(14deg)}78%{transform:rotate(-18deg)}86%{transform:rotate(8deg)}}
+.mascota .m-pierna{animation:balanceo 1.8s ease-in-out infinite}
+.mascota .m-pierna-b{animation-direction:reverse}
+@keyframes balanceo{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+.mascota .m-ojo{transform-box:fill-box;transform-origin:center;animation:parpadeo 5.2s infinite}
+@keyframes parpadeo{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.mascota .m-pupila{transition:transform .12s linear}
+/* Menú móvil: enlaces que entran escalonados 45ms */
+.menu-movil a{opacity:0;transform:translateY(24px);animation:entrar .6s var(--salida-fuerte) forwards;animation-delay:calc(var(--i,0)*45ms + 60ms)}
+@keyframes entrar{to{opacity:1;transform:none}}
+/* Marca del pie: letras con resorte al pasar */
+.pie-marca span{display:inline-block;transition:transform .5s var(--resorte)}
+@media(hover:hover){.pie-marca span:hover{transform:translateY(-.06em) rotate(-3deg)}}
+/* Cambio de tema circular desde el botón, .7s */
+.tema-cambiando::view-transition-old(root),.tema-cambiando::view-transition-new(root){animation:none;mix-blend-mode:normal}
+.tema-cambiando::view-transition-new(root){animation:tema-circulo .7s var(--salida-fuerte)}
+@keyframes tema-circulo{from{clip-path:circle(0 at var(--tx,50%) var(--ty,0))}to{clip-path:circle(150vmax at var(--tx,50%) var(--ty,0))}}
+/* Transición entre páginas ES/EN */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-sale .4s var(--salida-fuerte) both}
+::view-transition-new(root){animation:vt-entra .5s var(--salida-fuerte) both}
+@keyframes vt-sale{to{opacity:0;transform:translateY(-12px)}}
+@keyframes vt-entra{from{opacity:0;transform:translateY(16px)}}
+/* Foco visible claro */
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--lila2);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+ .js [data-revelar]{opacity:1;transform:none;filter:none}
+ .menu-movil a{opacity:1;transform:none}
+ ::view-transition-old(root),::view-transition-new(root){animation:none}
+}
