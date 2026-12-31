@@ -2,6 +2,8 @@
 import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 type Locale = "es" | "en";
 const t = {
   es: {
@@ -383,6 +385,7 @@ export default function Portfolio({ locale }: { locale: Locale }) {
   useEffect(() => {
     document.documentElement.dataset.revealReady = "1";
     const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (quieto) document.querySelector<HTMLVideoElement>("[data-avatar-video]")?.pause();
     const obs = new IntersectionObserver(entries => {
       entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visto"); obs.unobserve(e.target); } });
     }, { rootMargin: "0px 0px -8% 0px", threshold: .08 });
@@ -489,8 +492,8 @@ export default function Portfolio({ locale }: { locale: Locale }) {
           <span className="pill mono sobre-flota" style={{ top: 22, left: 22, background: "var(--azul)", color: "#19171c" }}>C# · .NET</span>
           <span className="pill mono sobre-flota" style={{ top: 22, right: 22, background: "var(--amarillo)", color: "#19171c", animationDelay: ".7s" }}>a3ERP ⇄ SQL</span>
           <span className="pill mono sobre-flota" style={{ bottom: 74, right: 22, background: "var(--rosa)", color: "#19171c", animationDelay: "1.2s" }}>{es ? "IA · Claude Code" : "AI · Claude Code"}</span>
-          <div className="flex items-end gap-2" aria-hidden>{mascots.square(110)}{mascots.circle(130)}{mascots.triangle(110)}</div>
-          <span className="pill" style={{ position: "absolute", bottom: 22, left: "50%", transform: "translateX(-50%)", background: "var(--papel)", boxShadow: "0 8px 24px -10px rgb(20 16 30/.25)", whiteSpace: "nowrap" }}><strong>César Alameda</strong>&nbsp;· Madrid</span>
+          <video className="sobre-avatar" data-avatar-video src={`${basePath}/avatar-tecleando.mp4`} poster={`${basePath}/avatar-tecleando.webp`} width={720} height={720} autoPlay muted loop playsInline preload="metadata" aria-label={es ? "Avatar 3D de César tecleando" : "3D avatar of César typing"} />
+          <span className="pill" style={{ position: "absolute", zIndex: 2, bottom: 22, left: "50%", transform: "translateX(-50%)", background: "var(--papel)", boxShadow: "0 8px 24px -10px rgb(20 16 30/.25)", whiteSpace: "nowrap" }}><strong>César Alameda</strong>&nbsp;· Madrid</span>
         </div>
         <div data-revelar style={{ ["--retraso" as never]: ".1s" }}>
           <p className="eyebrow">{c.aboutEyebrow}</p>
