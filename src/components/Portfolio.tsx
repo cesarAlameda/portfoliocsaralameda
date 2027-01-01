@@ -407,7 +407,6 @@ export default function Portfolio({ locale }: { locale: Locale }) {
   useEffect(() => {
     document.documentElement.dataset.revealReady = "1";
     const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (quieto) document.querySelector<HTMLVideoElement>("[data-avatar-video]")?.pause();
     const obs = new IntersectionObserver(entries => {
       entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visto"); obs.unobserve(e.target); } });
     }, { rootMargin: "0px 0px -8% 0px", threshold: .08 });
