@@ -472,7 +472,6 @@ export default function Portfolio({ locale }: { locale: Locale }) {
         <a href="#inicio" className="marca"><span className="logo" aria-hidden><i /><i /><i /></span>cesaralameda</a>
         <nav className="nav-links" aria-label="Principal">{c.nav.map((n, i) => <a key={n} href={"#" + ids[i]} className={active === ids[i] ? "nav-activo" : ""} aria-current={active === ids[i] ? "true" : undefined}>{n}</a>)}</nav>
         <div className="flex items-center gap-2">
-          <button className="search-btn" onClick={() => document.getElementById("proyectos")?.scrollIntoView({ behavior: "smooth" })}>⌕ {es ? "Buscar" : "Search"} <kbd>Ctrl K</kbd></button>
           <a className="icon-btn" href={es ? "../en/" : "../es/"} aria-label={es ? "English" : "Español"}>{es ? "EN" : "ES"}</a>
           <button className="icon-btn" onClick={e => {
             const cambiar = () => setDark(d => !d);
