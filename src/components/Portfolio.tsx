@@ -8,10 +8,10 @@ type Locale = "es" | "en";
 const t = {
   es: {
     heroTitleA: "Sistemas que", heroTitleB: "se conectan.",
-    hero: "Soy César Alameda. Construyo backend e integraciones empresariales en Madrid: C#, .NET y a3ERP en el trabajo diario, apoyándome en Claude Code como herramienta, con base en Java, Spring Boot y PostgreSQL.",
+    hero: "Soy César Alameda, desarrollador .NET en Madrid. Conecto aplicaciones empresariales con a3ERP usando C#, .NET y SQL Server.",
     viewProjects: "Ver proyectos", contact: "Contactar",
-    count: "3 proyectos", countText: "entre integración ERP, reservas de hotel y un juego Android.",
-    intro: "Me gusta que los sistemas se hablen sin fricción: datos que viajan, se registran y se pueden auditar cuando algo falla. En el trabajo uso la IA como herramienta —Claude Code entre otras— para programar; no hago integraciones con IA.",
+    count: "4 proyectos", countText: "integración ERP, una app de trueque, reservas de hotel y un juego Android.",
+    intro: "Me gusta que los sistemas se hablen sin fricción: datos que viajan, se registran y se pueden auditar cuando algo falla.",
     pillarsEyebrow: "De la necesidad al sistema", pillarsTitle: "Lo entiendo, lo conecto y lo dejo trazable",
     pillarsText: "Cada integración pasa por las mismas tres manos: entender el negocio, comprobar el código y auditar los datos.",
     pillars: [
@@ -22,30 +22,31 @@ const t = {
     hard: "Lo difícil", madeWith: "Hecho con",
     projects: [
       { n: "01", kind: "Integración empresarial · 2024", status: "En empresa", title: "Herramienta de Integración ERP", desc: "a3ERP y los sistemas externos no se hablaban. Esta herramienta en C# y .NET sincroniza datos entre ellos mediante DLL y vistas SQL, con registro de cada movimiento.", chips: ["Sincronización bidireccional", "DLL personalizadas", "Vistas SQL", "Logging y monitoreo"], hardTitle: "Trazabilidad", hard: "Saber qué dato viajó, cuándo y si algo falló: la sincronización se diseña para poder auditarla, no solo para que funcione.", tech: ["C#", ".NET", "SQL", "a3ERP", "DLL"] },
-      { n: "02", kind: "Backend · Aplicación web · 2024", status: "Proyecto", title: "Sistema de Reservas de Hotel", desc: "Aplicación web para gestionar habitaciones, disponibilidad, reservas y clientes, con panel de administración.", chips: ["Habitaciones y disponibilidad", "Reservas por fechas", "Panel de administración", "PostgreSQL relacional"], hardTitle: "Disponibilidad coherente", hard: "Que dos reservas no pisen la misma habitación en las mismas fechas: el modelo de datos manda.", tech: ["Java", "Spring Boot", "PostgreSQL", "HTML", "CSS", "JavaScript"] },
-      { n: "03", kind: "Juego Android · 2024", status: "Personal", title: "DinoInvasion", desc: "Proyecto personal: videojuego arcade para móvil con Canvas de Android y personajes dinosaurio, con controles táctiles.", chips: ["Android Canvas", "Mecánicas arcade", "Controles táctiles", "Pensado para móvil"], hardTitle: "Dibujar cada fotograma", hard: "Sin motor gráfico: el bucle de juego, el renderizado y las colisiones se programan a mano sobre Canvas.", tech: ["Java", "Android", "Canvas"] },
+      { n: "02", kind: "Proyecto final DAM · 2024", status: "Proyecto", title: "AgroTrueque", desc: "Aplicación móvil conectada a una API REST propia en PHP y MySQL, con chat en vivo, publicación de anuncios y personalización de perfiles.", chips: ["API REST propia", "Chat en vivo", "Publicación de anuncios", "Perfiles"], hardTitle: "App y API a la vez", hard: "Diseñé y programé las dos partes: la aplicación móvil y la API que guarda anuncios, perfiles y mensajes.", tech: ["PHP", "MySQL", "API REST"] },
+      { n: "03", kind: "Backend · Aplicación web · 2024", status: "Proyecto", title: "Sistema de Reservas de Hotel", desc: "Aplicación web para gestionar habitaciones, disponibilidad, reservas y clientes, con panel de administración.", chips: ["Habitaciones y disponibilidad", "Reservas por fechas", "Panel de administración", "PostgreSQL relacional"], hardTitle: "Disponibilidad coherente", hard: "Que dos reservas no pisen la misma habitación en las mismas fechas: el modelo de datos manda.", tech: ["Java", "Spring Boot", "PostgreSQL", "HTML", "CSS", "JavaScript"] },
+      { n: "04", kind: "Juego Android · 2024", status: "Personal", title: "DinoInvasion", desc: "Proyecto personal: videojuego arcade para móvil con Canvas de Android y personajes dinosaurio, con controles táctiles.", chips: ["Android Canvas", "Mecánicas arcade", "Controles táctiles", "Pensado para móvil"], hardTitle: "Dibujar cada fotograma", hard: "Sin motor gráfico: el bucle de juego, el renderizado y las colisiones se programan a mano sobre Canvas.", tech: ["Java", "Android", "Canvas"] },
     ],
     labEyebrow: "Para jugar un rato", labTitle: "Laboratorio",
-    labText: "Tres piezas interactivas de mi mundo: un correo que se convierte en pedido a3ERP, un conversor real de Excel y CSV, y automatizaciones que nacen de una frase. La IA aquí es herramienta que uso a diario, no integraciones para clientes.",
+    labText: "Tres piezas interactivas de mi mundo: un correo que se convierte en pedido a3ERP, un conversor real de Excel y CSV, y automatizaciones que nacen de una frase.",
     trajEyebrow: "Trayectoria", trajTitle: "Mi recorrido, paso a paso",
     trajText: "Mueve el cabezal para recorrer la línea de tiempo.",
     aboutEyebrow: "Sobre mí", aboutTitle: "Hola, soy César",
-    about: "Desarrollador backend junior en Madrid. Mi trabajo actual está en C#, .NET, SQL e integraciones con a3ERP en Pool Informático (Grupo iUNiS). Antes pasé por Informática MAIS, en Talavera de la Reina, trabajando con Java y tecnologías backend. Uso la IA en el trabajo como herramienta de mi día a día, con Claude Code entre otras; lo que no hago son integraciones con IA: mi trabajo es backend e integraciones empresariales.",
-    about2: "Me importa entender el negocio antes de programar: conectar sistemas, sincronizar datos y adaptar el ERP a cómo trabaja cada empresa.",
+    about: "Desarrollador .NET/C# en Pool Informático (Grupo iUNiS). Desarrollo y mantengo integraciones bidireccionales con a3ERP: DLL personalizadas, vistas SQL, servicios Windows y APIs que automatizan procesos como la creación de pedidos. Antes, en Informática MAIS, programé en Java un módulo de comandas para móviles dentro de un ERP de restauración.",
+    about2: "Analizo los requisitos con las áreas de negocio antes de programar, y mi experiencia en atención al cliente ayuda. Quiero seguir creciendo en el mercado B2B y formándome en inteligencia artificial: hoy la uso como herramienta de trabajo, con Claude Code.",
     base: "Base", baseVal: "Madrid, España", work: "Trabajo", workVal: "Pool Informático · Grupo iUNiS",
-    stats: [["3", "proyectos"], ["18", "tecnologías en mi stack"]],
-    contactEyebrow: "Contacto", contactTitle: "Háblame si quieres.",
-    contactText: "Si tienes un proyecto, una idea o simplemente quieres hablar de tecnología, mándame un mensaje. Respondo más rápido por email que por LinkedIn.",
+    stats: [["4", "proyectos"], ["20", "tecnologías en mi stack"]],
+    contactEyebrow: "Contacto", contactTitle: "¿Hablamos?",
+    contactText: "Si tienes un proyecto, una oportunidad o quieres hablar de tecnología, escríbeme. Respondo más rápido por email que por LinkedIn.",
     email: "Enviar correo", footer: "Hecho con Next.js, TypeScript y Tailwind CSS. Sin templates.",
     nav: ["Sobre mí", "Proyectos", "Laboratorio", "Trayectoria", "Contacto"],
     sync: "Sincronizar", syncDone: "Sincronización completa · 0 errores", run: "Ejecutar", jump: "Saltar",
   },
   en: {
     heroTitleA: "Systems that", heroTitleB: "talk to each other.",
-    hero: "I'm César Alameda. I build backend and enterprise integrations in Madrid: C#, .NET and a3ERP day to day, using Claude Code as a tool, with a background in Java, Spring Boot and PostgreSQL.",
+    hero: "I'm César Alameda, a .NET developer in Madrid. I connect business applications with a3ERP using C#, .NET and SQL Server.",
     viewProjects: "View projects", contact: "Contact me",
-    count: "3 projects", countText: "across ERP integration, hotel reservations and an Android game.",
-    intro: "I like systems that talk without friction: data that travels, gets logged and can be audited when something fails. At work I use AI as a tool — Claude Code among others — to code; I don't build AI integrations.",
+    count: "4 projects", countText: "ERP integration, a barter app, hotel bookings and an Android game.",
+    intro: "I like systems that talk without friction: data that travels, gets logged and can be audited when something fails.",
     pillarsEyebrow: "From need to system", pillarsTitle: "I understand it, connect it and make it traceable",
     pillarsText: "Every integration passes through the same three hands: understand the business, check the code and audit the data.",
     pillars: [
@@ -56,28 +57,29 @@ const t = {
     hard: "The hard part", madeWith: "Built with",
     projects: [
       { n: "01", kind: "Enterprise integration · 2024", status: "At work", title: "ERP Integration Tool", desc: "a3ERP and external systems did not talk to each other. This C# and .NET tool synchronises data between them through DLLs and SQL views, logging every movement.", chips: ["Bidirectional sync", "Custom DLLs", "SQL views", "Logging & monitoring"], hardTitle: "Traceability", hard: "Knowing which data moved, when, and whether anything failed: sync designed to be audited, not just to work.", tech: ["C#", ".NET", "SQL", "a3ERP", "DLL"] },
-      { n: "02", kind: "Backend · Web application · 2024", status: "Project", title: "Hotel Reservation System", desc: "Web application to manage rooms, availability, reservations and clients, with an admin panel.", chips: ["Rooms & availability", "Date-based bookings", "Admin panel", "Relational PostgreSQL"], hardTitle: "Consistent availability", hard: "Two bookings must never claim the same room on the same dates: the data model rules.", tech: ["Java", "Spring Boot", "PostgreSQL", "HTML", "CSS", "JavaScript"] },
-      { n: "03", kind: "Android game · 2024", status: "Personal", title: "DinoInvasion", desc: "Personal project: arcade mobile game built with Android Canvas and dinosaur characters, with touch controls.", chips: ["Android Canvas", "Arcade mechanics", "Touch controls", "Built for mobile"], hardTitle: "Drawing every frame", hard: "No game engine: the game loop, rendering and collisions are hand-written on Canvas.", tech: ["Java", "Android", "Canvas"] },
+      { n: "02", kind: "DAM final project · 2024", status: "Project", title: "AgroTrueque", desc: "Mobile app connected to its own REST API in PHP and MySQL, with live chat, ad posting and profile customisation.", chips: ["Own REST API", "Live chat", "Ad posting", "Profiles"], hardTitle: "App and API at once", hard: "I designed and built both sides: the mobile app and the API that stores ads, profiles and messages.", tech: ["PHP", "MySQL", "REST API"] },
+      { n: "03", kind: "Backend · Web application · 2024", status: "Project", title: "Hotel Reservation System", desc: "Web application to manage rooms, availability, reservations and clients, with an admin panel.", chips: ["Rooms & availability", "Date-based bookings", "Admin panel", "Relational PostgreSQL"], hardTitle: "Consistent availability", hard: "Two bookings must never claim the same room on the same dates: the data model rules.", tech: ["Java", "Spring Boot", "PostgreSQL", "HTML", "CSS", "JavaScript"] },
+      { n: "04", kind: "Android game · 2024", status: "Personal", title: "DinoInvasion", desc: "Personal project: arcade mobile game built with Android Canvas and dinosaur characters, with touch controls.", chips: ["Android Canvas", "Arcade mechanics", "Touch controls", "Built for mobile"], hardTitle: "Drawing every frame", hard: "No game engine: the game loop, rendering and collisions are hand-written on Canvas.", tech: ["Java", "Android", "Canvas"] },
     ],
     labEyebrow: "Come and play", labTitle: "Lab",
-    labText: "Three interactive pieces from my world: an email that becomes an a3ERP order, a real Excel/CSV converter, and automations born from a sentence. AI here is a tool I use daily, not integrations I build for clients.",
+    labText: "Three interactive pieces from my world: an email that becomes an a3ERP order, a real Excel/CSV converter, and automations born from a sentence.",
     trajEyebrow: "Experience", trajTitle: "My path, step by step",
     trajText: "Move the playhead to travel the timeline.",
     aboutEyebrow: "About me", aboutTitle: "Hi, I'm César",
-    about: "Junior backend developer in Madrid. My current work is C#, .NET, SQL and a3ERP integrations at Pool Informático (Grupo iUNiS). Before that I was at Informática MAIS, in Talavera de la Reina, working with Java and backend technologies. I use AI at work as an everyday tool, Claude Code among others; what I don't do is AI integrations: my job is backend and enterprise integrations.",
-    about2: "I care about understanding the business before coding: connecting systems, synchronising data and adapting the ERP to how each company works.",
+    about: ".NET/C# developer at Pool Informático (Grupo iUNiS). I build and maintain bidirectional a3ERP integrations: custom DLLs, SQL views, Windows services and APIs that automate processes such as order creation. Before that, at Informática MAIS, I wrote a mobile order-taking module in Java for a hospitality ERP.",
+    about2: "I work through requirements with the business teams before coding, and my customer service background helps. I want to keep growing in B2B and learning about artificial intelligence: today I use it as a work tool, with Claude Code.",
     base: "Base", baseVal: "Madrid, Spain", work: "Work", workVal: "Pool Informático · Grupo iUNiS",
-    stats: [["3", "projects"], ["18", "technologies in my stack"]],
-    contactEyebrow: "Contact", contactTitle: "Reach out if you want.",
-    contactText: "If you have a project, an idea, or just want to talk tech, send me a message. I reply faster to email than LinkedIn.",
+    stats: [["4", "projects"], ["20", "technologies in my stack"]],
+    contactEyebrow: "Contact", contactTitle: "Shall we talk?",
+    contactText: "If you have a project, an opportunity, or want to talk tech, write to me. I reply faster by email than on LinkedIn.",
     email: "Send email", footer: "Built with Next.js, TypeScript and Tailwind CSS. No templates.",
     nav: ["About", "Projects", "Lab", "Experience", "Contact"],
     sync: "Synchronise", syncDone: "Sync complete · 0 errors", run: "Run", jump: "Jump",
   },
 } as const;
 
-const skillsBase = ["C#", ".NET", "a3ERP", "SQL", "Java", "Spring Boot", "PostgreSQL", "React", "TypeScript", "Tailwind CSS", "Git", "Docker", "Linux", "REST APIs", "Hibernate", "MySQL"];
-const skills = { es: [...skillsBase, "Claude Code", "IA como herramienta"], en: [...skillsBase, "Claude Code", "AI as a tool"] };
+const skillsBase = ["C#", ".NET", "a3ERP", "SQL Server", "Blazor", "Java", "PHP", "Spring Boot", "PostgreSQL", "React", "TypeScript", "Tailwind CSS", "Git", "Docker", "Linux", "REST APIs", "Hibernate", "MySQL"];
+const skills = { es: [...skillsBase, "Claude Code"], en: [...skillsBase, "Claude Code"] };
 
 function SyncDemo({ locale }: { locale: Locale }) {
   const [log, setLog] = useState<string[]>([]);
@@ -108,6 +110,26 @@ function HotelDemo({ locale }: { locale: Locale }) {
         className={`rounded-lg py-2 text-sm ${busy.includes(i) ? "bg-[#eaeaee] line-through opacity-50" : sel.includes(i) ? "bg-[#7c4dff] text-white" : "bg-white border border-[#e5e5ea]"}`}>{i + 1}</button>)}
     </div>
     <p className="mt-3 text-sm text-[#626268]">{locale === "es" ? `${sel.length} noche(s) seleccionada(s) · disponibilidad en PostgreSQL` : `${sel.length} night(s) selected · availability in PostgreSQL`}</p>
+  </div>;
+}
+
+function TruequeDemo({ locale }: { locale: Locale }) {
+  const es = locale === "es";
+  const [msgs, setMsgs] = useState<string[]>([]);
+  const send = () => setMsgs(m => m.length ? m : [es ? "¿Cambias tus tomates por huevos?" : "Would you swap your tomatoes for eggs?"]);
+  useEffect(() => {
+    if (msgs.length !== 1) return;
+    const id = setTimeout(() => setMsgs(m => [...m, es ? "¡Hecho! Quedamos el sábado." : "Deal! See you on Saturday."]), 700);
+    return () => clearTimeout(id);
+  }, [msgs.length, es]);
+  return <div className="flex flex-col gap-3">
+    <div className="flex items-center justify-between gap-3 flex-wrap">
+      <span className="chip">🍅 {es ? "Anuncio: 5 kg de tomates" : "Ad: 5 kg of tomatoes"}</span>
+      <button onClick={send} className="btn btn-negro btn-s">{es ? "Proponer trueque" : "Offer a swap"}</button>
+    </div>
+    <div className="flex flex-col gap-2 min-h-24 text-sm">
+      {msgs.map((m, i) => <div key={i} className={`reveal rounded-2xl px-4 py-2 ${i ? "self-start bg-[#eaeaee] text-[#19171c]" : "self-end bg-[#7c4dff] text-white"}`}>{m}</div>)}
+    </div>
   </div>;
 }
 
@@ -155,7 +177,7 @@ function Contador({ valor }: { valor: number }) {
   return <b id={"contador-" + valor}>{n}</b>;
 }
 
-const demos = [SyncDemo, HotelDemo, DinoDemo];
+const demos = [SyncDemo, TruequeDemo, HotelDemo, DinoDemo];
 
 function EmailOrderDemo({ locale }: { locale: Locale }) {
   const es = locale === "es";
@@ -355,8 +377,8 @@ const mascots = {
     </svg>),
 };
 
-const demoBg = ["#b593ff", "#ffab6b", "#8fe3a8"];
-const numColors = ["#ff6b5c", "#ffab6b", "#a27bff"];
+const demoBg = ["#b593ff", "#ffd66b", "#ffab6b", "#8fe3a8"];
+const numColors = ["#ff6b5c", "#ffd66b", "#ffab6b", "#a27bff"];
 
 export default function Portfolio({ locale }: { locale: Locale }) {
   const c = t[locale];
@@ -435,13 +457,13 @@ export default function Portfolio({ locale }: { locale: Locale }) {
     addEventListener("keydown", f); return () => removeEventListener("keydown", f);
   }, []);
   const timeline = es ? [
-    ["Sep 2024 – Dic 2024", "Informática MAIS", "Prácticas de desarrollo en Talavera de la Reina: Java y tecnologías backend en equipo.", ["Java", "Backend"]],
-    ["2024", "Proyectos propios", "Sistema de reservas de hotel y DinoInvasion para Android, y primeros experimentos de automatización.", ["Spring Boot", "PostgreSQL", "Android"]],
-    ["Jun 2025 – Actualidad", "Pool Informático · Grupo iUNiS", "Desarrollador junior en Madrid: soluciones empresariales e integraciones a3ERP con C#, .NET y SQL.", ["C#", ".NET", "a3ERP", "SQL"]],
+    ["2022 – 2024", "IES Ribera del Tajo", "Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM), en Talavera de la Reina. Proyecto final: AgroTrueque.", ["DAM", "PHP", "MySQL"]],
+    ["Sep 2024 – Dic 2024", "Informática MAIS", "Prácticas como desarrollador de software: módulo de comandas en Java para móviles dentro de un ERP de restauración.", ["Java", "ERP"]],
+    ["Jun 2025 – Actualidad", "Pool Informático · Grupo iUNiS", "Programador junior: integraciones bidireccionales con a3ERP en C#/.NET, DLL personalizadas, vistas SQL, logging y APIs.", ["C#", ".NET", "a3ERP", "SQL Server"]],
   ] : [
-    ["Sep 2024 – Dec 2024", "Informática MAIS", "Development internship in Talavera de la Reina: Java and backend technologies in a team.", ["Java", "Backend"]],
-    ["2024", "Own projects", "Hotel reservation system and DinoInvasion for Android, plus first automation experiments.", ["Spring Boot", "PostgreSQL", "Android"]],
-    ["Jun 2025 – Present", "Pool Informático · Grupo iUNiS", "Junior developer in Madrid: enterprise solutions and a3ERP integrations with C#, .NET and SQL.", ["C#", ".NET", "a3ERP", "SQL"]],
+    ["2022 – 2024", "IES Ribera del Tajo", "Higher vocational degree in Multiplatform Application Development (DAM), in Talavera de la Reina. Final project: AgroTrueque.", ["DAM", "PHP", "MySQL"]],
+    ["Sep 2024 – Dec 2024", "Informática MAIS", "Software development internship: a mobile order-taking module in Java inside a hospitality ERP.", ["Java", "ERP"]],
+    ["Jun 2025 – Present", "Pool Informático · Grupo iUNiS", "Junior developer: bidirectional a3ERP integrations in C#/.NET, custom DLLs, SQL views, logging and APIs.", ["C#", ".NET", "a3ERP", "SQL Server"]],
   ];
   const ids = ["sobre-mi", "proyectos", "laboratorio", "trayectoria", "contacto"];
   return <main>
@@ -501,9 +523,9 @@ export default function Portfolio({ locale }: { locale: Locale }) {
           <p className="par">{c.about}</p>
           <p className="par">{c.about2}</p>
           <div className="sobre-resumen">
-            <span><strong>{es ? "Trabajo" : "Job"}</strong>{es ? "Backend e integraciones a3ERP" : "Backend & a3ERP integrations"}</span>
-            <span><strong>Stack</strong>C# · .NET · SQL · Java</span>
-            <span><strong>{es ? "Herramientas" : "Tools"}</strong>{es ? "Claude Code e IA en el día a día" : "Claude Code & AI day to day"}</span>
+            <span><strong>{es ? "Rol" : "Role"}</strong>{es ? "Backend e integraciones a3ERP" : "Backend & a3ERP integrations"}</span>
+            <span><strong>Stack</strong>C# · .NET · SQL Server · Java</span>
+            <span><strong>{es ? "Herramientas" : "Tools"}</strong>{es ? "Git, Visual Studio, Docker, Claude Code" : "Git, Visual Studio, Docker, Claude Code"}</span>
           </div>
           <dl className="sobre-datos">
             <div><dt>{c.work}</dt><dd>{c.workVal}</dd></div>
@@ -523,7 +545,7 @@ export default function Portfolio({ locale }: { locale: Locale }) {
           <h2 className="h1">{es ? "No son capturas. Pruébalos aquí mismo" : "Not screenshots. Try them right here"}</h2>
           <p>{es ? "Cada demo corre en tu navegador con la misma idea del proyecto real." : "Each demo runs in your browser with the same idea as the real project."}</p>
         </div>
-        {c.projects.map((p, i) => { const Demo = demos[i]; return <article key={p.n} id={"p" + p.n} className={i === 2 ? "destacado destacado-compacto" : "destacado"}>
+        {c.projects.map((p, i) => { const Demo = demos[i]; return <article key={p.n} id={"p" + p.n} className={i === 3 ? "destacado destacado-compacto" : "destacado"}>
           <div className="dest-cabeza" data-revelar>
             <div>
               <p className="eyebrow"><span className="num" style={{ background: numColors[i], color: "#19171c" }}>{p.n}</span>{p.kind}<span className="estado"><i />{p.status}</span></p>
@@ -569,9 +591,9 @@ export default function Portfolio({ locale }: { locale: Locale }) {
           <p>{c.trajText}</p>
         </div>
         <div className="card" data-revelar style={{ padding: "clamp(20px,3vw,36px)" }}>
-          <div className="flex justify-between mono" style={{ fontSize: ".8rem", color: "var(--tinta2)" }}><span>2024</span><span><strong style={{ color: "var(--tinta)" }}>{step + 1}</strong> / {timeline.length}</span><span>{es ? "Actualidad" : "Present"}</span></div>
+          <div className="flex justify-between mono" style={{ fontSize: ".8rem", color: "var(--tinta2)" }}><span>2022</span><span><strong style={{ color: "var(--tinta)" }}>{step + 1}</strong> / {timeline.length}</span><span>{es ? "Actualidad" : "Present"}</span></div>
           <input type="range" min={0} max={timeline.length - 1} step={1} value={step} onChange={e => setStep(+e.target.value)} aria-label={c.trajEyebrow} style={{ marginTop: 14 }} />
-          <div className="flex gap-2" style={{ marginTop: 10 }}>{timeline.map((_, i) => <button key={i} onClick={() => setStep(i)} className="chip" style={i === step ? { background: "var(--tinta)", color: "var(--papel)" } : undefined}>{["MAIS", es ? "Proyectos" : "Projects", "Pool Informático"][i]}</button>)}</div>
+          <div className="flex gap-2" style={{ marginTop: 10 }}>{timeline.map((_, i) => <button key={i} onClick={() => setStep(i)} className="chip" style={i === step ? { background: "var(--tinta)", color: "var(--papel)" } : undefined}>{["DAM", "MAIS", "Pool Informático"][i]}</button>)}</div>
           <div key={step} className="reveal" style={{ marginTop: 20 }}>
             <p className="mono" style={{ fontSize: ".85rem", color: "var(--lila2)", fontWeight: 700 }}>{timeline[step][0]}</p>
             <h3 className="display" style={{ fontSize: "clamp(1.8rem,4vw,2.8rem)", marginTop: 6 }}>{timeline[step][1]}</h3>
