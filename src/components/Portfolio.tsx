@@ -21,7 +21,7 @@ const t = {
     ],
     hard: "Lo difícil", madeWith: "Hecho con",
     projects: [
-      { n: "01", kind: "Integración empresarial · 2024", status: "En empresa", title: "Herramienta de Integración ERP", desc: "a3ERP y los sistemas externos no se hablaban. Esta herramienta en C# y .NET sincroniza datos entre ellos mediante DLL y vistas SQL, con registro de cada movimiento.", chips: ["Sincronización bidireccional", "DLL personalizadas", "Vistas SQL", "Logging y monitoreo"], hardTitle: "Trazabilidad", hard: "Saber qué dato viajó, cuándo y si algo falló: la sincronización se diseña para poder auditarla, no solo para que funcione.", tech: ["C#", ".NET", "SQL", "a3ERP", "DLL"] },
+      { n: "01", privado: true, kind: "Mi trabajo actual · desde 2025", status: "Mi día a día", title: "Integraciones con a3ERP", desc: "Es a lo que más me dedico hoy en Pool Informático: conectar a3ERP con los sistemas de cada empresa para que los datos viajen en los dos sentidos, con C#/.NET, DLL personalizadas, vistas SQL, APIs y registro de cada movimiento.", chips: ["Sincronización bidireccional", "DLL personalizadas", "Vistas SQL", "Logging y monitoreo"], hardTitle: "Trazabilidad", hard: "Saber qué dato viajó, cuándo y si algo falló: la sincronización se diseña para poder auditarla, no solo para que funcione.", tech: ["C#", ".NET", "SQL", "a3ERP", "DLL"] },
       { n: "02", kind: "Proyecto final DAM · 2024", status: "Proyecto", title: "AgroTrueque", desc: "Aplicación móvil conectada a una API REST propia en PHP y MySQL, con chat en vivo, publicación de anuncios y personalización de perfiles.", chips: ["API REST propia", "Chat en vivo", "Publicación de anuncios", "Perfiles"], hardTitle: "App y API a la vez", hard: "Diseñé y programé las dos partes: la aplicación móvil y la API que guarda anuncios, perfiles y mensajes.", tech: ["PHP", "MySQL", "API REST"] },
       { n: "03", kind: "Backend · Aplicación web · 2024", status: "Proyecto", title: "Sistema de Reservas de Hotel", desc: "Aplicación web para gestionar habitaciones, disponibilidad, reservas y clientes, con panel de administración.", chips: ["Habitaciones y disponibilidad", "Reservas por fechas", "Panel de administración", "PostgreSQL relacional"], hardTitle: "Disponibilidad coherente", hard: "Que dos reservas no pisen la misma habitación en las mismas fechas: el modelo de datos manda.", tech: ["Java", "Spring Boot", "PostgreSQL", "HTML", "CSS", "JavaScript"] },
       { n: "04", kind: "Juego Android · 2024", status: "Personal", title: "DinoInvasion", desc: "Proyecto personal: videojuego arcade para móvil con Canvas de Android y personajes dinosaurio, con controles táctiles.", chips: ["Android Canvas", "Mecánicas arcade", "Controles táctiles", "Pensado para móvil"], hardTitle: "Dibujar cada fotograma", hard: "Sin motor gráfico: el bucle de juego, el renderizado y las colisiones se programan a mano sobre Canvas.", tech: ["Java", "Android", "Canvas"] },
@@ -56,7 +56,7 @@ const t = {
     ],
     hard: "The hard part", madeWith: "Built with",
     projects: [
-      { n: "01", kind: "Enterprise integration · 2024", status: "At work", title: "ERP Integration Tool", desc: "a3ERP and external systems did not talk to each other. This C# and .NET tool synchronises data between them through DLLs and SQL views, logging every movement.", chips: ["Bidirectional sync", "Custom DLLs", "SQL views", "Logging & monitoring"], hardTitle: "Traceability", hard: "Knowing which data moved, when, and whether anything failed: sync designed to be audited, not just to work.", tech: ["C#", ".NET", "SQL", "a3ERP", "DLL"] },
+      { n: "01", privado: true, kind: "My current job · since 2025", status: "Day to day", title: "a3ERP integrations", desc: "This is what I spend most of my time on at Pool Informático: connecting a3ERP with each company's systems so data flows both ways, using C#/.NET, custom DLLs, SQL views, APIs and a log of every movement.", chips: ["Bidirectional sync", "Custom DLLs", "SQL views", "Logging & monitoring"], hardTitle: "Traceability", hard: "Knowing which data moved, when, and whether anything failed: sync designed to be audited, not just to work.", tech: ["C#", ".NET", "SQL", "a3ERP", "DLL"] },
       { n: "02", kind: "DAM final project · 2024", status: "Project", title: "AgroTrueque", desc: "Mobile app connected to its own REST API in PHP and MySQL, with live chat, ad posting and profile customisation.", chips: ["Own REST API", "Live chat", "Ad posting", "Profiles"], hardTitle: "App and API at once", hard: "I designed and built both sides: the mobile app and the API that stores ads, profiles and messages.", tech: ["PHP", "MySQL", "REST API"] },
       { n: "03", kind: "Backend · Web application · 2024", status: "Project", title: "Hotel Reservation System", desc: "Web application to manage rooms, availability, reservations and clients, with an admin panel.", chips: ["Rooms & availability", "Date-based bookings", "Admin panel", "Relational PostgreSQL"], hardTitle: "Consistent availability", hard: "Two bookings must never claim the same room on the same dates: the data model rules.", tech: ["Java", "Spring Boot", "PostgreSQL", "HTML", "CSS", "JavaScript"] },
       { n: "04", kind: "Android game · 2024", status: "Personal", title: "DinoInvasion", desc: "Personal project: arcade mobile game built with Android Canvas and dinosaur characters, with touch controls.", chips: ["Android Canvas", "Arcade mechanics", "Touch controls", "Built for mobile"], hardTitle: "Drawing every frame", hard: "No game engine: the game loop, rendering and collisions are hand-written on Canvas.", tech: ["Java", "Android", "Canvas"] },
@@ -543,7 +543,7 @@ export default function Portfolio({ locale }: { locale: Locale }) {
         <div className="cabeza cabeza-centro" data-revelar>
           <p className="eyebrow" style={{ justifyContent: "center" }}>{es ? "Proyectos destacados" : "Featured projects"}</p>
           <h2 className="h1">{es ? "No son capturas. Pruébalos aquí mismo" : "Not screenshots. Try them right here"}</h2>
-          <p>{es ? "Cada demo corre en tu navegador con la misma idea del proyecto real." : "Each demo runs in your browser with the same idea as the real project."}</p>
+          <p>{es ? "Cada demo corre en tu navegador con la misma idea del trabajo o proyecto real." : "Each demo runs in your browser with the same idea as the real work or project."}</p>
         </div>
         {c.projects.map((p, i) => { const Demo = demos[i]; return <article key={p.n} id={"p" + p.n} className={i === 3 ? "destacado destacado-compacto" : "destacado"}>
           <div className="dest-cabeza" data-revelar>
@@ -554,8 +554,10 @@ export default function Portfolio({ locale }: { locale: Locale }) {
             <div>
               <p className="dest-desc">{p.desc}</p>
               <div className="flex flex-wrap gap-2" style={{ marginTop: 20 }}>
-                <a className="btn btn-negro btn-s" href="https://github.com/cesarAlameda" target="_blank" rel="noreferrer" data-magnetico><Rodillo>GitHub ↗</Rodillo></a>
-                <a className="btn btn-s" href="#laboratorio">{es ? "Cómo lo hice" : "How I built it"} →</a>
+                {"privado" in p ? <span className="chip">🔒 {es ? "Código privado de empresa · la demo es una simulación" : "Private company code · the demo is a simulation"}</span> : <>
+                  <a className="btn btn-negro btn-s" href="https://github.com/cesarAlameda" target="_blank" rel="noreferrer" data-magnetico><Rodillo>GitHub ↗</Rodillo></a>
+                  <a className="btn btn-s" href="#laboratorio">{es ? "Cómo lo hice" : "How I built it"} →</a>
+                </>}
               </div>
             </div>
           </div>
