@@ -1,23 +1,66 @@
-# Portfolio de César Alameda — rediseño
+# Portfolio de César Alameda
 
-Next.js + TypeScript + Tailwind CSS 4, export estático compatible con GitHub Pages.
-Rutas: `/es/` y `/en/` (la raíz redirige a `/es/`).
+Código de mi portfolio personal, en español e inglés. Es un sitio estático hecho con Next.js y publicado en GitHub Pages: <https://cesaralameda.github.io/portfoliocsaralameda/es/>
 
-## Ejecutar
+## Contenido
+
+- **Sobre mí, trayectoria y contacto.**
+- **Proyectos.** Cada uno se acompaña de una pequeña demostración interactiva.
+- **Laboratorio.** Tres piezas que se ejecutan por completo en el navegador:
+  - un conversor entre XLSX, XLS y CSV, que no envía el archivo a ningún servidor;
+  - una simulación que convierte el texto de un correo en un borrador de pedido;
+  - una simulación que convierte una frase en un flujo de automatización.
+
+## Tecnologías
+
+Next.js 15 (App Router, exportación estática), React 19, TypeScript, Tailwind CSS 4 y SheetJS.
+
+## Desarrollo
+
+Requiere Node.js 22, la versión que usa el despliegue.
+
 ```bash
 npm install
+```
+
+```bash
 npm run dev
 ```
 
-## Build de producción (GitHub Pages)
+El sitio queda disponible en <http://localhost:3000>. La raíz redirige a `/es/`; la versión inglesa está en `/en/`.
+
+## Compilación
+
 ```bash
-npm run build          # genera out/
-# Si se publica bajo un subpath (usuario.github.io/repo):
+npm run build
+```
+
+El resultado se genera en `out/`. Si el sitio se va a publicar en una subcarpeta, como en GitHub Pages, hay que indicarla al compilar:
+
+```bash
 NEXT_PUBLIC_BASE_PATH=/portfoliocsaralameda npm run build
 ```
-El workflow `.github/workflows/deploy.yml` publica `out/` en GitHub Pages al hacer push a `main` (no ejecutado en esta entrega).
 
-## Notas
-- Código y recursos originales; estructura inspirada en una referencia visual, sin copiar textos, imágenes ni assets de terceros.
-- Datos reales del portfolio anterior: proyectos, trayectoria, enlaces y stack. Sin métricas inventadas.
-- No incluye el CV en PDF ni la foto de perfil del repo anterior (no se copiaron archivos del clon); añade `public/cv-es.pdf` / foto si los quieres enlazar.
+`npm start` no sirve el resultado, porque Next.js no admite ese comando con la exportación estática. Para revisarlo basta cualquier servidor de archivos; compile sin `NEXT_PUBLIC_BASE_PATH` y ejecute:
+
+```bash
+npx serve out
+```
+
+## Despliegue
+
+Cada cambio en `master` ejecuta [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), que compila el sitio con el nombre del repositorio como ruta base y lo publica en GitHub Pages.
+
+## Estructura
+
+| Ruta | Contenido |
+| --- | --- |
+| `src/components/Portfolio.tsx` | La página completa: textos en ambos idiomas, secciones y demostraciones |
+| `src/app/[locale]/page.tsx` | Rutas `/es/` y `/en/`, con sus metadatos |
+| `src/app/globals.css` | Estilos |
+| `public/` | Archivos estáticos, entre ellos el CV en `public/cv/` |
+| `openspec/` | Propuestas y especificaciones de versiones anteriores |
+
+Para cambiar un texto o un proyecto, edite el objeto `t` al principio de `Portfolio.tsx`, en los dos idiomas.
+
+`content/`, `messages/` y buena parte de los módulos de `src/` proceden de la versión anterior y la página actual no los usa.
